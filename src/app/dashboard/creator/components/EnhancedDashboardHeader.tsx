@@ -27,8 +27,8 @@ export function EnhancedDashboardHeader({
   const [copied, setCopied] = useState(false);
 
   const slug = creatorUsername.trim().toLowerCase().replace(/\s+/g, '');
-  const shopPath = slug ? `/shop/${slug}` : '/shop';
-  const publicStoreUrl = slug ? `https://lokacustoms.shop/shop/${slug}` : '';
+  const shopPath = slug ? `/${slug}` : '/';
+  const publicStoreUrl = slug ? `https://lokacustoms.shop/${slug}` : '';
 
   const handleCopy = async () => {
     if (!publicStoreUrl) return;

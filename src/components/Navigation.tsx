@@ -117,7 +117,7 @@ export default function Navigation() {
   };
 
   const creatorSlug = user?.username || (user?.name ? user.name.toLowerCase().replace(/\s+/g, '') : '');
-  const publicStoreUrl = creatorSlug ? `https://lokacustoms.shop/shop/${creatorSlug}` : '';
+  const publicStoreUrl = creatorSlug ? `https://lokacustoms.shop/${creatorSlug}` : '';
 
   const getStoreUrl = () => {
     return publicStoreUrl;
@@ -444,7 +444,7 @@ export default function Navigation() {
                                     <div className="flex items-center justify-between text-[11px] font-semibold text-gray-300">
                                       <span>My Store Link</span>
                                       <Link
-                                        href={`/shop/${creatorSlug}`}
+                                        href={`/${creatorSlug}`}
                                         className="text-orange-400 hover:text-orange-300 flex items-center gap-1 transition-colors"
                                       >
                                         Visit <ExternalLink className="w-3 h-3" />
@@ -715,7 +715,7 @@ export default function Navigation() {
                           <div className="flex items-center justify-between text-xs font-semibold text-gray-300">
                             <span>My Store Link</span>
                             <Link
-                              href={`/shop/${creatorSlug}`}
+                              href={`/${creatorSlug}`}
                               className="text-orange-400 hover:text-orange-300 flex items-center gap-1 transition-colors text-xs"
                               onClick={() => setIsMenuOpen(false)}
                             >

@@ -351,7 +351,7 @@ export default function CreatorsPage() {
               return (
                 <Link
                   key={creator.id}
-                  href={`/shop/${creator.username || creator.name.replace(/\s+/g, '')}`}
+                  href={`/${creator.username || creator.name.replace(/\s+/g, '')}`}
                   className="group"
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
