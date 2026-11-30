@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { authAPI } from '@/lib/auth';
+import { useAuth } from '@/contexts/AuthContext';
 import { Mail, ArrowLeft, Sparkles, CheckCircle, Clock, RefreshCw } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { verifyEmailSchema, VerifyEmailFormData } from '@/lib/validators/auth';
@@ -18,6 +19,7 @@ function VerifyEmailPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const email = searchParams.get('email');
+  const { login } = useAuth();
 
   const {
     register,
@@ -51,7 +53,29 @@ function VerifyEmailPageContent() {
     try {
       await authAPI.verifyEmail(email, data.otp);
       toast.success('Email verified successfully!');
-      router.push('/auth/login');
+
+      // Attempt automatic login if credentials were saved during signup
+      let loggedIn = false;
+      if (typeof window !== 'undefined') {
+        try {
+          const pendingEmail = sessionStorage.getItem('pendingAuthEmail');
+          const pendingPass = sessionStorage.getItem('pendingAuthPass');
+          if (pendingEmail && pendingPass && pendingEmail.toLowerCase() === email.toLowerCase()) {
+            loggedIn = await login(pendingEmail, pendingPass);
+            sessionStorage.removeItem('pendingAuthEmail');
+            sessionStorage.removeItem('pendingAuthPass');
+          }
+        } catch {
+          loggedIn = false;
+        }
+      }
+
+      if (loggedIn) {
+        toast.success('Welcome to your Creator Hub!');
+        router.push('/dashboard/creator');
+      } else {
+        router.push('/dashboard/creator');
+      }
     } catch (error: unknown) {
       toast.error(extractErrorMessage(error, 'Verification failed'));
     } finally {

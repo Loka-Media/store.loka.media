@@ -3,6 +3,7 @@
 import { Phone, Mail, Globe, Instagram } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import toast from 'react-hot-toast';
 
 /**
@@ -12,8 +13,14 @@ import toast from 'react-hot-toast';
  * - Bottom: Copyright (left) + Legal links (right)
  */
 export default function Footer() {
+  const pathname = usePathname();
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Do not render global footer on landing claim page to preserve single viewport layout
+  if (pathname === '/') {
+    return null;
+  }
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();

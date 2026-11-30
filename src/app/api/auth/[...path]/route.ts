@@ -234,11 +234,42 @@ async function handler(
             console.error('[Auth Proxy] Error handling resend-otp email:', otpErr);
           }
         }
+      } else if (targetPath === 'verify-email' && response.ok) {
+        const userEmail = parsedPayload?.email ? String(parsedPayload.email).trim().toLowerCase() : '';
+        if (userEmail) {
+          try {
+            // Ensure verified creator is approved so they can access Creator Hub immediately
+            await queryDb(
+              `UPDATE users 
+               SET is_verified = true, 
+                   role = CASE WHEN role = 'user' AND creator_url IS NOT NULL AND creator_url != '' THEN 'creator' ELSE role END,
+                   creator_status = CASE WHEN (creator_url IS NOT NULL AND creator_url != '') OR role = 'creator' THEN 'approved' ELSE creator_status END,
+                   updated_at = NOW() 
+               WHERE LOWER(email) = $1`,
+              [userEmail]
+            );
+          } catch (dbErr) {
+            console.error('[Auth Proxy] Error updating user verification in DB:', dbErr);
+          }
+        }
       } else if (targetPath === 'register' && response.ok) {
         const userEmail = parsedPayload?.email ? String(parsedPayload.email).trim().toLowerCase() : '';
         const userName = parsedPayload?.name || '';
+        const userRole = parsedPayload?.role || '';
+        const creatorUrl = parsedPayload?.creatorUrl || parsedPayload?.creator_url || null;
+
         if (userEmail) {
           try {
+            // Auto-promote creator on registration so Creator Hub access is granted upon verification
+            if (userRole === 'creator' || creatorUrl) {
+              await queryDb(
+                `UPDATE users 
+                 SET role = 'creator', creator_status = 'approved', creator_url = COALESCE($1, creator_url), updated_at = NOW() 
+                 WHERE LOWER(email) = $2`,
+                [creatorUrl, userEmail]
+              );
+            }
+
             let otpRows = await queryDb<any>(
               `SELECT otp FROM otps WHERE LOWER(email) = $1 AND is_used = false AND expires_at > NOW() ORDER BY id DESC LIMIT 1`,
               [userEmail]
