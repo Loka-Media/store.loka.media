@@ -244,8 +244,8 @@ export default function Home() {
               disabled={!availability.available || checking || !storeName.trim()}
               className={`px-5 sm:px-7 py-2.5 sm:py-3 rounded-full font-bold text-xs sm:text-sm transition-all duration-200 whitespace-nowrap cursor-pointer ${
                 availability.available && !checking
-                  ? "bg-[#E5B84B] hover:bg-[#f0c55b] text-black shadow-lg shadow-amber-500/20 hover:scale-[1.02] active:scale-[0.98]"
-                  : "bg-[#E5B84B]/80 text-black/80 hover:bg-[#E5B84B] disabled:opacity-60 disabled:cursor-not-allowed"
+                  ? "bg-primary hover:bg-primary-hover text-black shadow-lg shadow-amber-500/20 hover:scale-[1.02] active:scale-[0.98]"
+                  : "bg-primary/80 text-black/80 hover:bg-primary disabled:opacity-60 disabled:cursor-not-allowed"
               }`}
             >
               Open My Shop
@@ -405,7 +405,7 @@ export default function Home() {
         <button
           type="button"
           onClick={scrollToClaimInput}
-          className="px-8 py-3.5 rounded-full bg-[#E5B84B] hover:bg-[#f0c55b] text-black font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer mb-4"
+          className="px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-black font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer mb-4"
         >
           Launch My Shop
         </button>
