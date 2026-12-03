@@ -16,9 +16,9 @@ import SmoothScroll from "@/components/SmoothScroll";
 import SupportChatbot from "@/components/support/SupportChatbot";
 
 export const metadata: Metadata = {
-  title: "Loka Media - Premium Design Marketplace | Custom Products",
+  title: "Loka - Custom Brands Studio",
   description:
-    "Discover curated designs from top creators worldwide. Shop premium custom products, print-on-demand items, and exclusive designs from independent artists. Support creators and find your unique style on Loka Media.",
+    "Create fire designs. Launch your brands. Sell everywhere.",
   keywords:
     "design marketplace, print-on-demand, custom products, independent creators, premium designs",
   authors: [{ name: "Loka Media" }],

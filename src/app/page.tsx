@@ -143,7 +143,12 @@ export default function Home() {
       {/* Minimal Top Bar: Centered Logo + Top-Right Sign in */}
       <header className="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between">
         <div className="w-20" />
-        <Link href="/" className="inline-block transition-transform hover:scale-105">
+        <a
+          href="https://www.loka.media"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block transition-transform hover:scale-105"
+        >
           <Image
             src="/footer-logo.png"
             alt="Loka"
@@ -152,7 +157,7 @@ export default function Home() {
             className="w-[120px] sm:w-[145px] h-auto object-contain"
             priority
           />
-        </Link>
+        </a>
         <div className="w-20 flex justify-end">
           {isAuthenticated && user?.role === "creator" ? (
             <Link
@@ -178,7 +183,7 @@ export default function Home() {
         <h1
           className="font-extrabold tracking-tight mb-4 sm:mb-5 leading-[1.08]"
           style={{
-            fontSize: "clamp(2.2rem, 5.5vw, 4.4rem)",
+            fontSize: "clamp(1.85rem, 5.2vw, 4.2rem)",
             fontFamily: "Clash Display, system-ui, sans-serif",
             background: "linear-gradient(90deg, #FFFFFF 0%, #F5D076 60%, #D4A13E 100%)",
             WebkitBackgroundClip: "text",
@@ -186,11 +191,9 @@ export default function Home() {
             backgroundClip: "text",
           }}
         >
-          Claim Your Shop
-          <br />
-          Launch Your Brands
-          <br />
-          Monetize. Everywhere.
+          <span className="block whitespace-nowrap">Claim Your Shop</span>
+          <span className="block whitespace-nowrap">Launch Your Brands</span>
+          <span className="block whitespace-nowrap">Monetize. Everywhere.</span>
         </h1>
 
         {/* Subtitle */}
@@ -301,14 +304,14 @@ export default function Home() {
         </div>
 
         {/* Value Props Strip */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm font-semibold text-white/90">
-          <span>Zero Upfront Cost</span>
-          <span className="text-white/30">|</span>
-          <span>No Minimums</span>
-          <span className="text-white/30">|</span>
-          <span>Huge Catalog</span>
-          <span className="text-white/30">|</span>
-          <span>Global Shipping</span>
+        <div className="mt-5 grid grid-cols-2 sm:flex sm:flex-nowrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs md:text-sm font-semibold text-white/90">
+          <span className="whitespace-nowrap">Zero Upfront Cost</span>
+          <span className="hidden sm:inline text-white/30">|</span>
+          <span className="whitespace-nowrap">No Minimums</span>
+          <span className="hidden sm:inline text-white/30">|</span>
+          <span className="whitespace-nowrap">Huge Catalog</span>
+          <span className="hidden sm:inline text-white/30">|</span>
+          <span className="whitespace-nowrap">Global Shipping</span>
         </div>
 
         {/* Social Platforms Row */}
@@ -411,7 +414,7 @@ export default function Home() {
         </button>
 
         <p className="text-xs text-white/45 mb-1.5">
-          A <span className="text-white/70 font-semibold">loka.media</span> Company
+          A <span className="text-primary font-semibold">loka.media</span> Company
         </p>
         <div className="flex items-center justify-center gap-2 text-[11px] text-white/35">
           <Link href="/privacy" className="hover:text-white/70 transition-colors">

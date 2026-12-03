@@ -165,7 +165,7 @@ export default function Navigation() {
             <div className="flex items-center justify-between px-4 sm:px-6 md:px-8 h-14 sm:h-16 md:h-[72px]">
               {/* Logo */}
               <div className="flex-shrink-0">
-                <Link href="/">
+                <a href="https://www.loka.media" target="_blank" rel="noopener noreferrer">
                   <Image
                     src="/loka-coin-logo.png"
                     alt="Loka"
@@ -174,7 +174,7 @@ export default function Navigation() {
                     className="h-8 md:h-10 w-auto object-contain"
                     priority
                   />
-                </Link>
+                </a>
               </div>
 
               {/* Desktop Navigation - Clean and minimal */}

@@ -94,30 +94,20 @@ function CreatorSignupContent() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-black text-white flex flex-col justify-center items-center px-4 py-8 relative overflow-hidden">
+    <div className="min-h-[calc(100vh-4rem)] bg-black text-white flex flex-col justify-center items-center px-4 pt-14 pb-8 sm:pt-16 sm:pb-10 relative overflow-hidden">
       {/* Subtle Background Glows */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-2xl mx-auto my-auto">
         {/* Header Branding */}
         <div className="text-center mb-6">
-          <Link href="/" className="inline-block transition-transform hover:scale-105 mb-3">
-            <Image
-              src="/footer-logo.png"
-              alt="Loka - Monetization Made Easy"
-              width={200}
-              height={108}
-              className="w-[160px] sm:w-[190px] h-auto object-contain mx-auto"
-              priority
-            />
-          </Link>
           <GradientTitle
-            text="Launch Your Creator Store"
-            size="sm"
-            className="text-2xl sm:text-3xl font-bold tracking-tight"
+            text="Launch Your Shop"
+            size="md"
+            className="!text-3xl sm:!text-4xl md:!text-5xl font-extrabold tracking-tight"
           />
           <p className="text-xs sm:text-sm text-white/60 mt-1 max-w-md mx-auto">
-            Complete your profile to claim your store handle and start creating products.
+            Complete your profile to claim your shop handle and start creating customs.
           </p>
         </div>
 
@@ -127,34 +117,20 @@ function CreatorSignupContent() {
             <div className="flex items-center gap-2 overflow-hidden">
               <Sparkles className="w-4 h-4 flex-shrink-0 text-emerald-400" />
               <span className="truncate">
-                Reserved Store:{" "}
+                Your Shop Name:{" "}
                 <strong className="text-emerald-300 font-bold">
-                  lokacustoms.shop/{watchedUsername}
+                  @{watchedUsername}
                 </strong>
               </span>
             </div>
             <span className="flex-shrink-0 text-[11px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-              Reserved
+              RESERVED
             </span>
           </div>
         )}
 
         {/* Main Form Container */}
         <div className="bg-[#121212]/90 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
-          {/* Account Type Selector Tabs */}
-          <div className="flex items-center p-1 bg-black/60 border border-white/10 rounded-xl mb-6 shadow-inner">
-            <div className="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-center flex items-center justify-center gap-1.5 bg-primary text-black shadow-md">
-              <Sparkles className="w-4 h-4 text-black flex-shrink-0" />
-              <span>Creator Store Account</span>
-            </div>
-            <Link
-              href="/auth/signup/customer"
-              className="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-center flex items-center justify-center gap-1.5 text-white/60 hover:text-white hover:bg-white/5 transition-all"
-            >
-              <ShoppingBag className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span>Join as Customer</span>
-            </Link>
-          </div>
 
           <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
             {/* Grid of Fields */}
@@ -180,10 +156,10 @@ function CreatorSignupContent() {
                 )}
               </div>
 
-              {/* Username / Store Handle Field */}
+              {/* Username / Shop Name Field */}
               <div>
                 <label className="block text-xs font-semibold text-white/70 mb-1.5">
-                  Store Handle <span className="text-orange-400">*</span>
+                  Shop Name <span className="text-orange-400">*</span>
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -243,10 +219,10 @@ function CreatorSignupContent() {
                 )}
               </div>
 
-              {/* Social / Creator URL Field (Full Width) */}
+              {/* Social / Instagram Handle Field (Full Width) */}
               <div className="sm:col-span-2">
                 <label className="block text-xs font-semibold text-white/70 mb-1.5">
-                  Creator Social Profile Link <span className="text-orange-400">*</span>
+                  Instagram Handle: @username <span className="text-orange-400">*</span>
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -256,7 +232,7 @@ function CreatorSignupContent() {
                     {...register("creatorUrl")}
                     type="text"
                     className="block w-full pl-9 pr-3 py-2.5 bg-white/5 border border-white/15 rounded-xl text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all font-medium"
-                    placeholder="https://instagram.com/yourhandle or https://youtube.com/@channel"
+                    placeholder="https://instagram.com/yourhandle or @username"
                   />
                 </div>
                 {errors.creatorUrl && (
@@ -329,7 +305,7 @@ function CreatorSignupContent() {
 
             {/* Terms Notice */}
             <p className="text-[11px] text-white/50 text-center pt-2">
-              By creating your creator account, you agree to our{" "}
+              By creating your account you agree to our{" "}
               <Link href="/terms" className="text-white hover:underline font-semibold">
                 Terms of Service
               </Link>{" "}
@@ -351,11 +327,11 @@ function CreatorSignupContent() {
                 {loading ? (
                   <div className="flex items-center gap-2">
                     <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
-                    <span>Creating Your Creator Store...</span>
+                    <span>Creating Your Account...</span>
                   </div>
                 ) : (
                   <>
-                    <span>Complete Signup & Launch Store</span>
+                    <span>Complete Signup</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

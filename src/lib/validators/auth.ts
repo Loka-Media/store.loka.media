@@ -62,22 +62,27 @@ export const otpValidator = z
 
 export const urlValidator = z
   .string()
-  .min(1, "Creator URL is required")
+  .min(1, "Instagram handle or URL is required")
   .superRefine((url, ctx) => {
+    const trimmed = url.trim();
+    // Allow @username or plain handle, or full http/https URL
+    if (trimmed.startsWith("@") || /^[a-zA-Z0-9._]{2,30}$/.test(trimmed)) {
+      return;
+    }
     // Check if URL has a protocol
-    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+    if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {
       ctx.addIssue({
         code: "custom",
-        message: "URL must start with https:// or http:// (e.g., https://instagram.com/yourhandle)"
+        message: "Enter @username or a valid URL (e.g., https://instagram.com/yourhandle)"
       });
       return;
     }
     try {
-      new URL(url);
+      new URL(trimmed);
     } catch {
       ctx.addIssue({
         code: "custom",
-        message: "Please enter a valid URL (e.g., https://instagram.com/yourhandle or https://tiktok.com/@yourhandle)"
+        message: "Please enter a valid @username or URL (e.g., https://instagram.com/yourhandle)"
       });
     }
   });
