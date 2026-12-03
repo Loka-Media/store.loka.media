@@ -232,7 +232,7 @@ function CreatorSignupContent() {
                     {...register("creatorUrl")}
                     type="text"
                     className="block w-full pl-9 pr-3 py-2.5 bg-white/5 border border-white/15 rounded-xl text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all font-medium"
-                    placeholder="https://instagram.com/yourhandle or @username"
+                    placeholder="@username"
                   />
                 </div>
                 {errors.creatorUrl && (

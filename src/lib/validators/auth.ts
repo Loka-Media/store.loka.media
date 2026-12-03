@@ -62,7 +62,7 @@ export const otpValidator = z
 
 export const urlValidator = z
   .string()
-  .min(1, "Instagram handle or URL is required")
+  .min(1, "Instagram handle is required")
   .superRefine((url, ctx) => {
     const trimmed = url.trim();
     // Allow @username or plain handle, or full http/https URL

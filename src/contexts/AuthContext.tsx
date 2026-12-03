@@ -152,22 +152,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const register = async (data: RegisterData): Promise<boolean> => {
     try {
+      let normalizedCreatorUrl = data.creatorUrl ? data.creatorUrl.trim() : undefined;
+      if (
+        normalizedCreatorUrl &&
+        !normalizedCreatorUrl.startsWith('http://') &&
+        !normalizedCreatorUrl.startsWith('https://')
+      ) {
+        const cleanHandle = normalizedCreatorUrl.replace(/^@+/, '');
+        normalizedCreatorUrl = `https://instagram.com/${cleanHandle}`;
+      }
+
       const registrationData = {
         name: data.name,
         username: data.username,
         email: data.email,
         phone: data.phone,
         password: data.password,
-        role: data.role === 'customer' ? 'user' : (data.role || (data.creatorUrl ? 'creator' : 'user')),
-        ...(data.creatorUrl && { creatorUrl: data.creatorUrl })
+        role: data.role === 'customer' ? 'user' : (data.role || (normalizedCreatorUrl ? 'creator' : 'user')),
+        ...(normalizedCreatorUrl && { creatorUrl: normalizedCreatorUrl })
       };
 
       await authAPI.register(registrationData);
 
-      if (data.creatorUrl && typeof window !== 'undefined') {
-        localStorage.setItem(`creatorUrl_${data.username}`, data.creatorUrl);
-        localStorage.setItem(`creatorUrl_${data.email}`, data.creatorUrl);
-        localStorage.setItem('creatorUrl', data.creatorUrl);
+      if (normalizedCreatorUrl && typeof window !== 'undefined') {
+        localStorage.setItem(`creatorUrl_${data.username}`, normalizedCreatorUrl);
+        localStorage.setItem(`creatorUrl_${data.email}`, normalizedCreatorUrl);
+        localStorage.setItem('creatorUrl', normalizedCreatorUrl);
       }
 
       // Trigger pending approval notification email via Resend
