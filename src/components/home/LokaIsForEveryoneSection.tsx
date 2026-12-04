@@ -101,15 +101,15 @@ function NicheCard({ item }: { item: CreatorNiche }) {
 }
 
 const categoryCircles = [
-  { label: "Skincare", img: "/skincare.svg" },
-  { label: "Cosmetics", img: "/cosmetic.svg" },
-  { label: "Wellness", img: "/wellness.svg" },
-  { label: "Fitness", img: "/fitness.svg" },
-  { label: "Supplements", img: "/suplements.svg" },
-  { label: "Snacks", img: "/snacks.svg" },
-  { label: "Beverages", img: "/beverages.svg" },
-  { label: "Fashion", img: "/fashion.svg" },
-  { label: "Baby & Kids", img: "/baby&kids.svg" },
+  { label: "Skincare", img: "/skincare.webp" },
+  { label: "Cosmetics", img: "/cosmetic.webp" },
+  { label: "Wellness", img: "/wellness.webp" },
+  { label: "Fitness", img: "/fitness.webp" },
+  { label: "Supplements", img: "/suplements.webp" },
+  { label: "Snacks", img: "/snacks.webp" },
+  { label: "Beverages", img: "/beverages.webp" },
+  { label: "Fashion", img: "/fashion.webp" },
+  { label: "Baby & Kids", img: "/baby&kids.webp" },
 ];
 
 export function LokaIsForEveryoneSection() {
