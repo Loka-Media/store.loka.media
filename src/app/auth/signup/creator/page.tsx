@@ -117,7 +117,7 @@ function CreatorSignupContent() {
             <div className="flex items-center gap-2 overflow-hidden">
               <Sparkles className="w-4 h-4 flex-shrink-0 text-emerald-400" />
               <span className="truncate">
-                Your Shop Name:{" "}
+                Shop Name:{" "}
                 <strong className="text-emerald-300 font-bold">
                   @{watchedUsername}
                 </strong>

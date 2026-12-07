@@ -124,7 +124,7 @@ export default function Footer() {
         {/* Right Column: Newsletter */}
         <div className="w-full lg:flex-1 lg:min-w-[300px] lg:max-w-[400px]">
           <h3 className="text-xl md:text-2xl lg:text-base font-semibold text-white mb-3 lg:mb-3">
-            Subscribe to Our Newsletter
+            Only useful emails about launches, drops, and monetization. <br></br>No spam.
           </h3>
 
           <p className="text-sm md:text-base lg:text-xs text-[#999999] leading-relaxed mb-4 lg:mb-4">
@@ -140,7 +140,7 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isSubmitting}
-               className="min-w-0 flex-1 px-3 py-2.5 md:px-4 md:py-3 lg:px-4 lg:py-3 bg-transparent border border-[#3a3530] border-r-0 rounded-l text-white text-sm md:text-base lg:text-sm outline-none transition-colors duration-200 focus:border-primary disabled:opacity-50"
+                className="min-w-0 flex-1 px-3 py-2.5 md:px-4 md:py-3 lg:px-4 lg:py-3 bg-transparent border border-[#3a3530] border-r-0 rounded-l text-white text-sm md:text-base lg:text-sm outline-none transition-colors duration-200 focus:border-primary disabled:opacity-50"
               />
               <button
                 type="submit"
