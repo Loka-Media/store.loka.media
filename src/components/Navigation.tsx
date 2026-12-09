@@ -211,22 +211,15 @@ export default function Navigation() {
                             <span className="text-[10px] bg-green-500/20 text-green-400 border border-green-500/30 px-1.5 py-0.5 rounded-full font-extrabold">2/2 ✓</span>
                           </Link>
                         ) : user?.creatorStatus === "pending" ? (
-                          <div className="flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 px-3 py-1.5 rounded-full text-xs font-semibold text-yellow-300">
-                            <span className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse flex-shrink-0" />
-                            <span>Login as creator (1/2): Waiting for approval</span>
-                            <button
-                              onClick={handleCheckStatus}
-                              disabled={checkingStatus}
-                              title="Check approval status now"
-                              className="ml-1 text-yellow-400 hover:text-yellow-200 disabled:opacity-50 cursor-pointer transition-colors"
-                            >
-                              {checkingStatus ? (
-                                <span className="inline-block w-3 h-3 border border-yellow-400 border-t-transparent rounded-full animate-spin" />
-                              ) : (
-                                <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                              )}
-                            </button>
-                          </div>
+                          <Link
+                            href="/dashboard/creator"
+                            className="text-white px-0 py-2 text-sm font-medium hover:opacity-80 transition-opacity flex items-center gap-1.5"
+                            style={{ color: "var(--nav-text)" }}
+                            title="Creator Hub (Pending Approval — Draft Mode)"
+                          >
+                            <span>Creator Hub</span>
+                            <span className="text-[10px] bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 px-1.5 py-0.5 rounded-full font-extrabold">1/2</span>
+                          </Link>
                         ) : user?.creatorStatus === "rejected" ? (
                           <Link
                             href="/dashboard"
