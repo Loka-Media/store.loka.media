@@ -274,27 +274,7 @@ async function handler(
               );
             }
 
-            let otpRows = await queryDb<any>(
-              `SELECT otp FROM otps WHERE LOWER(email) = $1 AND is_used = false AND expires_at > NOW() ORDER BY id DESC LIMIT 1`,
-              [userEmail]
-            );
-
-            let otp = otpRows[0]?.otp;
-            if (!otp) {
-              otp = Math.floor(100000 + Math.random() * 900000).toString();
-              await queryDb(
-                `INSERT INTO otps (email, otp, expires_at, is_used, created_at) VALUES ($1, $2, NOW() + INTERVAL '10 minutes', false, NOW())`,
-                [userEmail, otp]
-              );
-            }
-
-            const result = await sendOtpEmail({
-              to: userEmail,
-              name: userName,
-              otp,
-              type: 'email_verification',
-            });
-            console.log(`[OTP Dispatch - register] Email: ${userEmail}, OTP: ${otp}, Result:`, result);
+            // Disabled: store-api.loka.media handles sending the Email Verification OTP email.
           } catch (otpErr) {
             console.error('[Auth Proxy] Error handling register OTP email:', otpErr);
           }

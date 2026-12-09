@@ -207,7 +207,7 @@ export const sendOtpEmail = async ({ to, name, otp, type }: SendOtpEmailOptions)
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0a0a0a; color: #ffffff; padding: 36px 20px; max-width: 580px; margin: 0 auto; border-radius: 16px; border: 1px solid #222;">
       <div style="text-align: center; margin-bottom: 28px;">
-        <h1 style="color: ${BRAND_COLOR}; font-size: 26px; font-weight: 900; letter-spacing: -0.5px; margin: 0;">LOKA MEDIA</h1>
+        <img src="https://lokacustoms.shop/Loka-s-color%20x3%204.svg" alt="Loka Media" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
         <p style="color: #888888; font-size: 12px; margin-top: 4px; letter-spacing: 0.5px;">Monetization Made Easy</p>
       </div>
 

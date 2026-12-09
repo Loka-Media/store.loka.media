@@ -54,6 +54,18 @@ function VerifyEmailPageContent() {
       await authAPI.verifyEmail(email, data.otp);
       toast.success('Email verified successfully!');
 
+      // Send Application Received / Pending Approval email only after OTP is verified
+      try {
+        fetch('/api/notifications/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            to: email,
+            type: 'pending_approval',
+          }),
+        }).catch(() => {});
+      } catch {}
+
       // Attempt automatic login if credentials were saved during signup
       let loggedIn = false;
       if (typeof window !== 'undefined') {
