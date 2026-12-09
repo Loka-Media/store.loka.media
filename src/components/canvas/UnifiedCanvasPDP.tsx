@@ -2461,6 +2461,16 @@ const UnifiedCanvasPDP: React.FC<UnifiedCanvasPDPProps> = ({
 
   // Publish submit action
   const handlePublishSubmit = async () => {
+    // Restrict publishing until Creator application is approved; auto-save as Draft instead
+    if (user?.creatorStatus !== 'approved') {
+      handleSaveDraft();
+      toast.error(
+        'Your Creator application is currently under review. You will be able to publish your products once your application has been approved.',
+        { duration: 6000 }
+      );
+      return;
+    }
+
     if (isUploadingCustomImage) {
       toast.error("Please wait until custom image upload is finished before publishing!");
       return;

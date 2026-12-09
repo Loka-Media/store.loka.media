@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/contexts/AuthContext';
+import CreatorOnboardingGuide from '@/components/CreatorOnboardingGuide';
 
 interface CreatorProtectedRouteProps {
   children: React.ReactNode;
@@ -59,14 +60,15 @@ export default function CreatorProtectedRoute({ children }: CreatorProtectedRout
       return;
     }
 
-    // Only approved creators can access creator routes
-    if (user.role !== 'creator' || user.creatorStatus !== 'approved') {
+    // Allow approved creators AND pending creators (who can design & save drafts while under review)
+    const isPendingCreator = user.creatorStatus === 'pending';
+    const isApprovedCreator = user.role === 'creator' && user.creatorStatus === 'approved';
+
+    if (!isApprovedCreator && !isPendingCreator) {
       if (user.creatorStatus === 'rejected') {
         toast.error('Your creator application has been rejected. You no longer have access to the Creator Hub.', {
           id: 'creator-rejected',
         });
-      } else if (user.creatorStatus === 'pending') {
-        toast('Your creator application is still under review.', { id: 'creator-pending' });
       }
       router.replace('/dashboard');
       return;
@@ -82,8 +84,8 @@ export default function CreatorProtectedRoute({ children }: CreatorProtectedRout
     );
   }
 
-  // Don't render children if user is admin, unauthenticated, or not an approved creator
-  if (!user || user.role !== 'creator' || user.creatorStatus !== 'approved') {
+  // Don't render children if user is admin, unauthenticated, or rejected/non-creator
+  if (!user || user.role === 'admin' || (user.creatorStatus !== 'approved' && user.creatorStatus !== 'pending')) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="w-12 h-12 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
@@ -91,5 +93,10 @@ export default function CreatorProtectedRoute({ children }: CreatorProtectedRout
     );
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      <CreatorOnboardingGuide />
+      {children}
+    </>
+  );
 }
