@@ -559,7 +559,7 @@ export default function Navigation() {
                         style={{ background: "var(--nav-border-light)" }}
                       ></div>
 
-                      {/* Temporarily hidden: Action buttons (Log in & Join Now)
+                      {/* Action buttons */}
                       <Link
                         href="/auth/login"
                         className="text-white px-0 py-2 text-sm font-medium hover:opacity-80 transition-opacity"
@@ -574,7 +574,6 @@ export default function Navigation() {
                       >
                         Join Now
                       </Link>
-                      */}
                     </>
                   )}
 
@@ -644,7 +643,6 @@ export default function Navigation() {
                     <Menu className="h-6 w-6" />
                   )}
                 </button>
-                {/* Temporarily hidden: Mobile Join Now button
                 {!isAuthenticated && (
                   <Link
                     href="/auth/signup/customer"
@@ -655,7 +653,6 @@ export default function Navigation() {
                     Join Now
                   </Link>
                 )}
-                */}
               </div>
             </div>
           </div>
@@ -950,7 +947,6 @@ export default function Navigation() {
                     )}
                   </Link>
 
-                  {/* Temporarily hidden: Mobile Log in & Join Now
                   <div
                     className="border-t mt-3 pt-3 space-y-2"
                     style={{ borderColor: "var(--nav-border-light)" }}
@@ -972,7 +968,6 @@ export default function Navigation() {
                       Join Now
                     </Link>
                   </div>
-                  */}
                 </>
               )}
 
