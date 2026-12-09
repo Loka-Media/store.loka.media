@@ -5,6 +5,7 @@ import { Sparkles, Palette, Save, CheckCircle2, X, ArrowRight, ArrowLeft, Clock 
 import { useAuth } from '@/contexts/AuthContext';
 
 const ONBOARDING_STORAGE_KEY = 'loka_creator_onboarding_done';
+let activeGuideInstance = false;
 
 const STEPS = [
   {
@@ -37,10 +38,15 @@ export default function CreatorOnboardingGuide() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (activeGuideInstance) return;
     const done = localStorage.getItem(ONBOARDING_STORAGE_KEY);
     if (!done) {
+      activeGuideInstance = true;
       const timer = setTimeout(() => setIsOpen(true), 600);
-      return () => clearTimeout(timer);
+      return () => {
+        clearTimeout(timer);
+        activeGuideInstance = false;
+      };
     }
   }, []);
 
