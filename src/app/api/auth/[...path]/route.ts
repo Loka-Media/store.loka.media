@@ -257,16 +257,20 @@ async function handler(
         const userName = parsedPayload?.name || '';
         const userRole = parsedPayload?.role || '';
         const creatorUrl = parsedPayload?.creatorUrl || parsedPayload?.creator_url || null;
+        const creatorCategory = parsedPayload?.creatorCategory || parsedPayload?.creator_category || null;
 
         if (userEmail) {
           try {
             // Auto-promote creator on registration so Creator Hub access is granted upon verification
-            if (userRole === 'creator' || creatorUrl) {
+            if (userRole === 'creator' || creatorUrl || creatorCategory) {
+              try {
+                await queryDb(`ALTER TABLE users ADD COLUMN IF NOT EXISTS creator_category VARCHAR(100)`);
+              } catch {}
               await queryDb(
                 `UPDATE users 
-                 SET role = 'creator', creator_status = 'approved', creator_url = COALESCE($1, creator_url), updated_at = NOW() 
-                 WHERE LOWER(email) = $2`,
-                [creatorUrl, userEmail]
+                 SET role = 'creator', creator_status = 'approved', creator_url = COALESCE($1, creator_url), creator_category = COALESCE($2, creator_category), updated_at = NOW() 
+                 WHERE LOWER(email) = $3`,
+                [creatorUrl, creatorCategory, userEmail]
               );
             }
 

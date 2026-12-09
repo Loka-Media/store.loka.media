@@ -119,6 +119,7 @@ export const creatorRegisterSchema = z
     password: passwordValidator,
     confirmPassword: z.string(),
     creatorUrl: urlValidator,
+    creatorCategory: z.string().min(1, "Please select a category"),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",

@@ -201,11 +201,6 @@ export default function Home() {
           Create your own custom products and sell them to your followers and fans on every platform.
         </p>
 
-        {/* Domain Label */}
-        <div className="text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-white/50 uppercase mb-2.5">
-          LOKACUSTOMS.SHOP
-        </div>
-
         {/* Pill-Shaped Store Claim Bar */}
         <div className="w-full max-w-xl mx-auto">
           <form

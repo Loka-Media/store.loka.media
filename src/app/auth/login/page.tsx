@@ -66,8 +66,9 @@ function LoginPageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col lg:flex-row">
-      {/* Left Side - Hero Section */}
+    <div className="min-h-[calc(100vh-4rem)] bg-background flex items-center justify-center py-8 px-4 sm:px-6 lg:px-8">
+      {/* Left Side - Hero Section Removed */}
+      {false && (
       <div className="w-full lg:flex-1 relative overflow-hidden bg-background lg:border-r-4 border-white/10">
         <div className="relative z-10 flex flex-col justify-center px-4 sm:px-6 lg:px-8 xl:px-16 py-6 sm:py-8 lg:py-0 mt-16 lg:mt-16">
           <div className="max-w-lg">
@@ -199,10 +200,11 @@ function LoginPageContent() {
           </div>
         </div>
       </div>
+      )}
 
-      {/* Right Side - Login Form */}
-      <div className="flex-1 flex flex-col justify-center py-6 px-3 sm:py-8 sm:px-6 lg:py-12 lg:px-8 lg:flex-none lg:w-[680px] xl:w-[820px]">
-        <div className="mx-auto w-full max-w-sm lg:max-w-3xl">
+      {/* Centered Login Form */}
+      <div className="w-full max-w-md lg:max-w-lg">
+        <div className="mx-auto w-full">
           {/* Form */}
           <div
             className="bg-black/40 backdrop-blur-sm p-4 sm:p-6 lg:p-8 relative overflow-hidden"

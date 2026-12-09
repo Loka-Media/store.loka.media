@@ -169,7 +169,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         phone: data.phone,
         password: data.password,
         role: data.role === 'customer' ? 'user' : (data.role || (normalizedCreatorUrl ? 'creator' : 'user')),
-        ...(normalizedCreatorUrl && { creatorUrl: normalizedCreatorUrl })
+        ...(normalizedCreatorUrl && { creatorUrl: normalizedCreatorUrl }),
+        ...((data as any).creatorCategory && { creatorCategory: (data as any).creatorCategory })
       };
 
       await authAPI.register(registrationData);

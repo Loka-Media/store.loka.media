@@ -240,6 +240,43 @@ function CreatorSignupContent() {
                 )}
               </div>
 
+              {/* Creator Category Dropdown (Full Width, Required, Single Select) */}
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-white/70 mb-1.5">
+                  Creator Category <span className="text-orange-400">*</span>
+                </label>
+                <select
+                  {...register("creatorCategory")}
+                  defaultValue=""
+                  className="block w-full px-3 py-2.5 bg-[#1a1a1a] border border-white/15 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all font-medium cursor-pointer"
+                >
+                  <option value="" disabled className="text-white/40 bg-[#1a1a1a]">
+                    Select your category
+                  </option>
+                  {[
+                    "Creators",
+                    "Influencers",
+                    "Streamers",
+                    "Comedians",
+                    "Musicians",
+                    "Artists",
+                    "Businesses",
+                    "Educators",
+                    "Podcasters",
+                    "Agencies",
+                    "Athletes",
+                    "Gamers",
+                  ].map((cat) => (
+                    <option key={cat} value={cat} className="bg-[#1a1a1a] text-white">
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+                {errors.creatorCategory && (
+                  <p className="mt-1 text-[11px] text-red-400">{errors.creatorCategory.message}</p>
+                )}
+              </div>
+
               {/* Password Field */}
               <div>
                 <label className="block text-xs font-semibold text-white/70 mb-1.5">
