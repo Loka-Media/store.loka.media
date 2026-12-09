@@ -79,8 +79,8 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
     html = `
       <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 32px; border-radius: 16px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <h1 style="color: ${BRAND_COLOR}; font-size: 24px; font-weight: 800; margin: 0;">LOKA MEDIA</h1>
-          <p style="color: #888888; font-size: 12px; margin-top: 4px;">Monetization Made Easy</p>
+          <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka Media" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
+          <p style="color: #888888; font-size: 12px; margin-top: 4px;">Monetize. Everywhere.</p>
         </div>
         <h2 style="color: #ffffff; font-size: 18px; margin-bottom: 12px;">Hi ${recipientName},</h2>
         <p style="font-size: 14px; color: #cccccc; line-height: 1.6;">
@@ -108,8 +108,8 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
     html = `
       <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 32px; border-radius: 16px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <h1 style="color: ${BRAND_COLOR}; font-size: 24px; font-weight: 800; margin: 0;">LOKA MEDIA</h1>
-          <p style="color: #888888; font-size: 12px; margin-top: 4px;">Monetization Made Easy</p>
+          <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka Media" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
+          <p style="color: #888888; font-size: 12px; margin-top: 4px;">Monetize. Everywhere.</p>
         </div>
         <h2 style="color: #22c55e; font-size: 20px; margin-bottom: 12px;">Congratulations ${recipientName}! 🎉</h2>
         <p style="font-size: 14px; color: #cccccc; line-height: 1.6;">
@@ -139,8 +139,8 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
     html = `
       <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 32px; border-radius: 16px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <h1 style="color: ${BRAND_COLOR}; font-size: 24px; font-weight: 800; margin: 0;">LOKA MEDIA</h1>
-          <p style="color: #888888; font-size: 12px; margin-top: 4px;">Monetization Made Easy</p>
+          <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka Media" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
+          <p style="color: #888888; font-size: 12px; margin-top: 4px;">Monetize. Everywhere.</p>
         </div>
         <h2 style="color: #ef4444; font-size: 18px; margin-bottom: 12px;">Application Status Update</h2>
         <p style="font-size: 14px; color: #cccccc; line-height: 1.6;">
