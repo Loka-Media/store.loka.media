@@ -208,20 +208,7 @@ function CreatorSignupContent() {
                     <Phone className="h-4 w-4 text-white/40" />
                   </div>
                   <input
-                    {...register("phone", {
-                      onChange: (e) => {
-                        const digits = e.target.value.replace(/\D/g, "").slice(0, 14);
-                        if (!digits) {
-                          e.target.value = "";
-                          return;
-                        }
-                        let formatted = "+" + digits[0];
-                        if (digits.length > 1) formatted += " " + digits.slice(1, 4);
-                        if (digits.length > 4) formatted += " " + digits.slice(4, 7);
-                        if (digits.length > 7) formatted += " " + digits.slice(7, 14);
-                        e.target.value = formatted;
-                      },
-                    })}
+                    {...register("phone")}
                     type="tel"
                     className="block w-full pl-9 pr-3 py-2.5 bg-white/5 border border-white/15 rounded-xl text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all font-medium"
                     placeholder="+1 234 567 8900"

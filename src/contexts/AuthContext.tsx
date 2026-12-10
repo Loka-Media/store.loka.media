@@ -162,11 +162,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         normalizedCreatorUrl = `https://instagram.com/${cleanHandle}`;
       }
 
+      const cleanPhone = data.phone ? data.phone.replace(/[^\d+]/g, '') : data.phone;
+
       const registrationData = {
         name: data.name,
         username: data.username,
         email: data.email,
-        phone: data.phone,
+        phone: cleanPhone,
         password: data.password,
         role: data.role === 'customer' ? 'user' : (data.role || (normalizedCreatorUrl ? 'creator' : 'user')),
         ...(normalizedCreatorUrl && { creatorUrl: normalizedCreatorUrl }),
