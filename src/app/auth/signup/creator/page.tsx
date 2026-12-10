@@ -79,7 +79,7 @@ function CreatorSignupContent() {
         try {
           sessionStorage.setItem("pendingAuthEmail", data.email);
           sessionStorage.setItem("pendingAuthPass", data.password);
-        } catch {}
+        } catch { }
       }
 
       const success = await registerUser(data);
@@ -107,7 +107,7 @@ function CreatorSignupContent() {
             className="!text-3xl sm:!text-4xl md:!text-5xl font-extrabold tracking-tight"
           />
           <p className="text-xs sm:text-sm text-white/60 mt-1 max-w-md mx-auto">
-            Complete your profile to claim your shop handle and start creating customs.
+            Complete your profile, claim your shop, and start creating customs.
           </p>
         </div>
 
@@ -208,7 +208,20 @@ function CreatorSignupContent() {
                     <Phone className="h-4 w-4 text-white/40" />
                   </div>
                   <input
-                    {...register("phone")}
+                    {...register("phone", {
+                      onChange: (e) => {
+                        const digits = e.target.value.replace(/\D/g, "").slice(0, 14);
+                        if (!digits) {
+                          e.target.value = "";
+                          return;
+                        }
+                        let formatted = "+" + digits[0];
+                        if (digits.length > 1) formatted += " " + digits.slice(1, 4);
+                        if (digits.length > 4) formatted += " " + digits.slice(4, 7);
+                        if (digits.length > 7) formatted += " " + digits.slice(7, 14);
+                        e.target.value = formatted;
+                      },
+                    })}
                     type="tel"
                     className="block w-full pl-9 pr-3 py-2.5 bg-white/5 border border-white/15 rounded-xl text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all font-medium"
                     placeholder="+1 234 567 8900"
@@ -254,18 +267,19 @@ function CreatorSignupContent() {
                     Select your category
                   </option>
                   {[
-                    "Creators",
-                    "Influencers",
-                    "Streamers",
-                    "Comedians",
-                    "Musicians",
-                    "Artists",
-                    "Businesses",
-                    "Educators",
-                    "Podcasters",
-                    "Agencies",
-                    "Athletes",
-                    "Gamers",
+                    "Creator",
+                    "Influencer",
+                    "Streamer",
+                    "Comedian",
+                    "Musician",
+                    "Artist",
+                    "Business",
+                    "Educator",
+                    "Podcaster",
+                    "Agency",
+                    "Athlete",
+                    "Gamer",
+                    "Brand",
                   ].map((cat) => (
                     <option key={cat} value={cat} className="bg-[#1a1a1a] text-white">
                       {cat}

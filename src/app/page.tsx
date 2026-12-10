@@ -136,46 +136,9 @@ export default function Home() {
   };
 
   return (
-    <main className="-mt-16 min-h-screen bg-black text-white relative overflow-x-hidden selection:bg-amber-500/30 selection:text-white">
+    <main className="min-h-screen bg-black text-white relative overflow-x-hidden selection:bg-amber-500/30 selection:text-white pt-4 sm:pt-6">
       {/* Background Subtle Glow */}
       <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-amber-500/5 rounded-full blur-[130px] pointer-events-none" />
-
-      {/* Minimal Top Bar: Centered Logo + Top-Right Sign in */}
-      <header className="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between">
-        <div className="w-20" />
-        <a
-          href="https://www.loka.media"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block transition-transform hover:scale-105"
-        >
-          <Image
-            src="/footer-logo.png"
-            alt="Loka"
-            width={160}
-            height={86}
-            className="w-[120px] sm:w-[145px] h-auto object-contain"
-            priority
-          />
-        </a>
-        <div className="w-20 flex justify-end">
-          {isAuthenticated && user?.role === "creator" ? (
-            <Link
-              href="/dashboard/creator"
-              className="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap"
-            >
-              Creator Hub
-            </Link>
-          ) : (
-            <Link
-              href="/auth/login"
-              className="text-xs sm:text-sm font-medium text-white/60 hover:text-white transition-colors whitespace-nowrap"
-            >
-              Sign in
-            </Link>
-          )}
-        </div>
-      </header>
 
       {/* Hero Section */}
       <section className="relative z-10 w-full max-w-4xl mx-auto px-4 pt-6 sm:pt-10 pb-12 text-center flex flex-col items-center">
@@ -409,7 +372,16 @@ export default function Home() {
         </button>
 
         <p className="text-xs text-white/45 mb-1.5">
-          A <span className="text-primary font-semibold">loka.media</span> Company
+          A{" "}
+          <a
+            href="https://loka.media"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary font-semibold hover:underline transition-all"
+          >
+            loka.media
+          </a>{" "}
+          Company
         </p>
         <div className="flex items-center justify-center gap-2 text-[11px] text-white/35">
           <Link href="/privacy" className="hover:text-white/70 transition-colors">
