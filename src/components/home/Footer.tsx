@@ -189,7 +189,7 @@ Only useful emails about launches, drops, and monetization. No spam.
         </a>
 
         <p className="text-xs text-white order-2 sm:order-1" style={{ fontWeight: '400' }}>
-          Copyright @ 2026 loka.media
+          Copyright @ 2027 loka.media
         </p>
 
         <div className="flex items-center gap-3 order-3 sm:order-3">
