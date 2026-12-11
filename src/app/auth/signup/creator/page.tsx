@@ -58,6 +58,7 @@ function CreatorSignupContent() {
     mode: "onTouched",
     defaultValues: {
       username: storeNameParam ? storeNameParam.toLowerCase().replace(/\s+/g, "_") : "",
+      creatorUrl: "@",
     },
   });
 
@@ -229,12 +230,36 @@ function CreatorSignupContent() {
                     <LinkIcon className="h-4 w-4 text-white/40" />
                   </div>
                   <input
-                    {...register("creatorUrl")}
+                    {...register("creatorUrl", {
+                      onChange: (e) => {
+                        let val = e.target.value.replace(/\s+/g, "");
+                        if (!val.startsWith("@")) {
+                          val = "@" + val.replace(/^@+/, "");
+                        }
+                        e.target.value = val;
+                      },
+                    })}
                     type="text"
                     className="block w-full pl-9 pr-3 py-2.5 bg-white/5 border border-white/15 rounded-xl text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all font-medium"
                     placeholder="@username"
                   />
                 </div>
+                {(() => {
+                  const igVal = (watch("creatorUrl") || "").replace(/^@+/, "").trim();
+                  if (!igVal) return null;
+                  const isValidFormat = /^[a-zA-Z0-9._]{2,30}$/.test(igVal);
+                  return isValidFormat ? (
+                    <p className="mt-1 text-[11px] text-emerald-400 flex items-center gap-1">
+                      <CheckCircle2 className="w-3 h-3" />
+                      <span>Valid Instagram handle: @{igVal}</span>
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-[11px] text-red-400 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3" />
+                      <span>Only letters, numbers, dots (.), and underscores (_) allowed</span>
+                    </p>
+                  );
+                })()}
                 {errors.creatorUrl && (
                   <p className="mt-1 text-[11px] text-red-400">{errors.creatorUrl.message}</p>
                 )}

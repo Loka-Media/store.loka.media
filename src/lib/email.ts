@@ -99,7 +99,7 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
         </p>
         <hr style="border: none; border-top: 1px solid #222222; margin: 28px 0 20px 0;" />
         <p style="font-size: 11px; color: #666666; text-align: center; margin: 0;">
-          © ${new Date().getFullYear()} Loka Media. All rights reserved.
+          © 2027 Loka Media. All rights reserved.
         </p>
       </div>
     `;
@@ -130,7 +130,7 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
         </div>
         <hr style="border: none; border-top: 1px solid #222222; margin: 28px 0 20px 0;" />
         <p style="font-size: 11px; color: #666666; text-align: center; margin: 0;">
-          © ${new Date().getFullYear()} Loka Media. All rights reserved.
+          © 2027 Loka Media. All rights reserved.
         </p>
       </div>
     `;
@@ -162,7 +162,7 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
         </p>
         <hr style="border: none; border-top: 1px solid #222222; margin: 28px 0 20px 0;" />
         <p style="font-size: 11px; color: #666666; text-align: center; margin: 0;">
-          © ${new Date().getFullYear()} Loka Media. All rights reserved.
+          © 2027 Loka Media. All rights reserved.
         </p>
       </div>
     `;
@@ -233,7 +233,7 @@ export const sendOtpEmail = async ({ to, name, otp, type }: SendOtpEmailOptions)
 
       <hr style="border: none; border-top: 1px solid #1f1f1f; margin: 24px 0 16px 0;" />
       <p style="font-size: 11px; color: #555555; text-align: center; margin: 0;">
-        © ${new Date().getFullYear()} Loka Media. All rights reserved.
+        © 2027 Loka Media. All rights reserved.
       </p>
     </div>
   `;
@@ -385,7 +385,7 @@ export const sendOrderCancellationEmail = async ({
 
       <hr style="border: none; border-top: 1px solid #1f1f1f; margin: 28px 0 20px 0;" />
       <p style="font-size: 11px; color: #555555; text-align: center; margin: 0;">
-        © ${new Date().getFullYear()} Loka Media. All rights reserved.
+        © 2027 Loka Media. All rights reserved.
       </p>
     </div>
   `;
