@@ -104,7 +104,7 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
       </div>
     `;
   } else if (type === 'approved') {
-    subject = 'Congratulations! Your Loka Media Creator Account is Approved 🎉';
+    subject = 'Congratulations! You are officially verifed on loka 💰';
     html = `
       <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 32px; border-radius: 16px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
         <div style="text-align: center; margin-bottom: 24px;">
@@ -113,19 +113,19 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
         </div>
         <h2 style="color: #22c55e; font-size: 20px; margin-bottom: 12px;">Congratulations ${recipientName}! 🎉</h2>
         <p style="font-size: 14px; color: #cccccc; line-height: 1.6;">
-          Great news! Your creator application on <strong>Loka Media</strong> has been officially approved by our admin team.
+          Great news! You're officially verified <span style="display: inline-block; background-color: #22c55e; color: #000000; font-weight: bold; font-size: 11px; padding: 1px 6px; border-radius: 9999px; vertical-align: middle;">✓</span>
         </p>
         <div style="background-color: #161616; border-left: 4px solid #22c55e; padding: 18px; margin: 24px 0; border-radius: 8px;">
           <p style="margin: 0; font-weight: bold; color: #22c55e; font-size: 15px;">
-            ✅ Access Granted to Creator Hub
+            Welcome ${recipientName}!
           </p>
           <p style="margin: 8px 0 0 0; color: #bbbbbb; font-size: 14px; line-height: 1.5;">
-            You can now log in, design custom products, set your custom profit markups, and publish live to the marketplace!
+      You can now login, create custom brands and them monetize everywhere.💰
           </p>
         </div>
         <div style="text-align: center; margin: 28px 0;">
           <a href="${creatorLoginUrl}" style="display: inline-block; background-color: ${BRAND_COLOR}; color: #ffffff; padding: 14px 28px; text-decoration: none; font-weight: bold; font-size: 14px; border-radius: 10px;">
-            Go to Creator Hub →
+          Start Designing →
           </a>
         </div>
         <hr style="border: none; border-top: 1px solid #222222; margin: 28px 0 20px 0;" />
