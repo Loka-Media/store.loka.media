@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 
 /**
- * Nodemailer Email Service for Loka Media
+ * Nodemailer Email Service for Loka
  */
 const BRAND_COLOR = '#D8BC65'; // Brand color matching globals.css
 
@@ -41,7 +41,7 @@ export const getMailTransporter = () => {
 };
 
 const getSenderAddress = () => {
-  const fromConfig = process.env.EMAIL_FROM || 'Loka Media';
+  const fromConfig = process.env.EMAIL_FROM || 'Loka';
   const userEmail = process.env.SMTP_USER || 'noreply@loka.media';
 
   if (fromConfig.includes('<') && fromConfig.includes('>')) {
@@ -79,12 +79,12 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
     html = `
       <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 32px; border-radius: 16px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka Media" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
+          <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
           <p style="color: #888888; font-size: 12px; margin-top: 4px;">Monetize. Everywhere.</p>
         </div>
         <h2 style="color: #ffffff; font-size: 18px; margin-bottom: 12px;">Hi ${recipientName},</h2>
         <p style="font-size: 14px; color: #cccccc; line-height: 1.6;">
-          Thank you for registering on <strong>Loka Media</strong>! We have received your creator account application.
+          Thank you for registering on <strong>Loka</strong>! We have received your creator account application.
         </p>
         <div style="background-color: #161616; border-left: 4px solid ${BRAND_COLOR}; padding: 18px; margin: 24px 0; border-radius: 8px;">
           <p style="margin: 0; font-weight: bold; color: ${BRAND_COLOR}; font-size: 15px;">
@@ -99,7 +99,7 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
         </p>
         <hr style="border: none; border-top: 1px solid #222222; margin: 28px 0 20px 0;" />
         <p style="font-size: 11px; color: #666666; text-align: center; margin: 0;">
-          © 2027 Loka Media. All rights reserved.
+          © 2027 Loka. All rights reserved.
         </p>
       </div>
     `;
@@ -108,7 +108,7 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
     html = `
       <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 32px; border-radius: 16px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka Media" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
+          <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
           <p style="color: #888888; font-size: 12px; margin-top: 4px;">Monetize. Everywhere.</p>
         </div>
         <h2 style="color: #22c55e; font-size: 20px; margin-bottom: 12px;">Congratulations ${recipientName}! 🎉</h2>
@@ -130,16 +130,16 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
         </div>
         <hr style="border: none; border-top: 1px solid #222222; margin: 28px 0 20px 0;" />
         <p style="font-size: 11px; color: #666666; text-align: center; margin: 0;">
-          © 2027 Loka Media. All rights reserved.
+          © 2027 Loka. All rights reserved.
         </p>
       </div>
     `;
   } else if (type === 'rejected') {
-    subject = 'Update on Your Loka Media Creator Application';
+    subject = 'Update on Your Loka Creator Application';
     html = `
       <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 32px; border-radius: 16px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka Media" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
+          <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
           <p style="color: #888888; font-size: 12px; margin-top: 4px;">Monetize. Everywhere.</p>
         </div>
         <h2 style="color: #ef4444; font-size: 18px; margin-bottom: 12px;">Application Status Update</h2>
@@ -147,14 +147,14 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
           Hi ${recipientName},
         </p>
         <p style="font-size: 14px; color: #cccccc; line-height: 1.6;">
-          Thank you for your interest in joining <strong>Loka Media</strong> as a creator.
+          Thank you for your interest in joining <strong>Loka</strong> as a creator.
         </p>
         <div style="background-color: #161616; border-left: 4px solid #ef4444; padding: 18px; margin: 24px 0; border-radius: 8px;">
           <p style="margin: 0; font-weight: bold; color: #ef4444; font-size: 15px;">
             Application Status: Not Approved
           </p>
           <p style="margin: 8px 0 0 0; color: #bbbbbb; font-size: 14px; line-height: 1.5;">
-            Regrettably, your creator application was not approved at this time. You may still continue using Loka Media as a customer.
+            Regrettably, your creator application was not approved at this time. You may still continue using Loka as a customer.
           </p>
         </div>
         <p style="font-size: 13px; color: #999999; line-height: 1.5;">
@@ -162,7 +162,7 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
         </p>
         <hr style="border: none; border-top: 1px solid #222222; margin: 28px 0 20px 0;" />
         <p style="font-size: 11px; color: #666666; text-align: center; margin: 0;">
-          © 2027 Loka Media. All rights reserved.
+          © 2027 Loka. All rights reserved.
         </p>
       </div>
     `;
@@ -196,18 +196,18 @@ export const sendOtpEmail = async ({ to, name, otp, type }: SendOtpEmailOptions)
   const recipientName = name || 'there';
   const isPasswordReset = type === 'password_reset';
   const subject = isPasswordReset
-    ? 'Your Password Reset OTP - Loka Media'
-    : 'Verify Your Email Address - Loka Media';
+    ? 'Your Password Reset OTP - Loka'
+    : 'Verify Your Email Address - Loka';
 
   const title = isPasswordReset ? 'Password Reset Verification' : 'Email Verification Code';
   const description = isPasswordReset
-    ? 'We received a request to reset your password for your Loka Media account. Use the 6-digit OTP code below to securely set a new password.'
-    : 'Welcome to Loka Media! Please use the 6-digit OTP code below to verify your email address and activate your account.';
+    ? 'We received a request to reset your password for your Loka account. Use the 6-digit OTP code below to securely set a new password.'
+    : 'Welcome to Loka! Please use the 6-digit OTP code below to verify your email address and activate your account.';
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0a0a0a; color: #ffffff; padding: 36px 20px; max-width: 580px; margin: 0 auto; border-radius: 16px; border: 1px solid #222;">
       <div style="text-align: center; margin-bottom: 28px;">
-        <img src="https://lokacustoms.shop/Loka-s-color%20x3%204.svg" alt="Loka Media" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
+        <img src="https://lokacustoms.shop/Loka-s-color%20x3%204.svg" alt="Loka" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
       </div>
 
       <div style="background-color: #141414; border: 1px solid #262626; border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 24px;">
@@ -232,7 +232,7 @@ export const sendOtpEmail = async ({ to, name, otp, type }: SendOtpEmailOptions)
 
       <hr style="border: none; border-top: 1px solid #1f1f1f; margin: 24px 0 16px 0;" />
       <p style="font-size: 11px; color: #555555; text-align: center; margin: 0;">
-        © 2027 Loka Media. All rights reserved.
+        © 2027 Loka. All rights reserved.
       </p>
     </div>
   `;
@@ -284,7 +284,7 @@ export const sendOrderCancellationEmail = async ({
   cancelReason,
 }: OrderCancellationEmailOptions) => {
   const name = customerName || 'Valued Customer';
-  const subject = `Order #${orderNumber} Cancelled - Loka Media`;
+  const subject = `Order #${orderNumber} Cancelled - Loka`;
 
   const productsHtml = products.length > 0
     ? `
@@ -355,7 +355,7 @@ export const sendOrderCancellationEmail = async ({
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0a0a0a; color: #ffffff; padding: 36px 20px; max-width: 600px; margin: 0 auto; border-radius: 20px; border: 1px solid #222;">
       <div style="text-align: center; margin-bottom: 28px;">
-        <h1 style="color: ${BRAND_COLOR}; font-size: 26px; font-weight: 900; letter-spacing: -0.5px; margin: 0;">LOKA MEDIA</h1>
+        <h1 style="color: ${BRAND_COLOR}; font-size: 26px; font-weight: 900; letter-spacing: -0.5px; margin: 0;">Loka</h1>
       </div>
 
       <div style="background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(255,109,31,0.05)); border: 1px solid rgba(239,68,68,0.25); border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 24px;">
@@ -383,7 +383,7 @@ export const sendOrderCancellationEmail = async ({
 
       <hr style="border: none; border-top: 1px solid #1f1f1f; margin: 28px 0 20px 0;" />
       <p style="font-size: 11px; color: #555555; text-align: center; margin: 0;">
-        © 2027 Loka Media. All rights reserved.
+        © 2027 Loka. All rights reserved.
       </p>
     </div>
   `;
