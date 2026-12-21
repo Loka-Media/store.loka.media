@@ -3,6 +3,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import TrendingProductsSlider from "@/components/catalog/TrendingProductsSlider";
 import { useRouter } from "next/navigation";
 import { printifyAPI } from "@/lib/api";
 import { useGlobalMarkup } from "@/contexts/GlobalMarkupContext";
@@ -1010,6 +1011,9 @@ function CategorySelection({
 
       {!isSearchActive ? (
         <>
+          {/* Trending Products Slidable Row (Above Choose a Category) */}
+          <TrendingProductsSlider categories={categories} onCreateProduct={onCreateProduct} />
+
           <div className="text-center mb-6 sm:mb-8 md:mb-12">
             <GradientTitle
               text="Choose a Category"
