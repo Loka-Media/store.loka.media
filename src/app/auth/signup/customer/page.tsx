@@ -20,6 +20,11 @@ function CustomerSignupContent() {
   const router = useRouter();
   const { register: registerUser, user, loading: authLoading } = useAuth();
 
+  // Temporarily redirect all customer signup visits to creator signup
+  useEffect(() => {
+    router.replace('/auth/signup/creator');
+  }, [router]);
+
   // Redirect if user is already logged in
   useEffect(() => {
     if (!authLoading && user) {
@@ -54,7 +59,11 @@ function CustomerSignupContent() {
     }
   };
 
+  // Temporarily hidden: Customer signup form (redirecting to Creator signup)
   return (
+    <div className="min-h-[calc(100vh-4rem)] bg-black flex items-center justify-center">
+      <div className="w-8 h-8 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+      {false && (
     <div className="min-h-[calc(100vh-4rem)] bg-background flex items-center justify-center py-8 px-4 sm:px-6 lg:px-8">
       {/* Left Side - Hero Section Removed */}
       {false && (
@@ -215,10 +224,12 @@ function CustomerSignupContent() {
             <div className="relative z-10">
               {/* Account Type Selector Tabs */}
               <div className="flex items-center p-1 bg-[#121212] border border-white/15 rounded-xl mb-4 sm:mb-6 shadow-inner">
+                {/* Temporarily hidden: Join as Customer
                 <div className="flex-1 py-2 sm:py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-center flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg ring-1 ring-white/20">
                   <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white flex-shrink-0" />
                   <span>Join as Customer</span>
                 </div>
+                */}
                 <Link
                   href="/auth/signup/creator"
                   className="flex-1 py-2 sm:py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-center flex items-center justify-center gap-1.5 sm:gap-2 text-white/60 hover:text-white hover:bg-white/5 cursor-pointer"
@@ -424,6 +435,8 @@ function CustomerSignupContent() {
           </div>
         </div>
       </div>
+    </div>
+      )}
     </div>
   );
 }
