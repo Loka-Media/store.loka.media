@@ -364,29 +364,7 @@ function LoginPageContent() {
                   </div>
 
                   <div className="space-y-2.5 signup-button-group">
-                    {/* Customer Signup Button */}
-                    <Button
-                      href={searchParams.get("redirect") || searchParams.get("returnUrl") ? `/auth/signup/customer?redirect=${encodeURIComponent(searchParams.get("redirect") || searchParams.get("returnUrl") || "")}` : "/auth/signup/customer"}
-                      variant="secondary"
-                      className="signup-button w-full flex items-center justify-between gap-3 bg-gradient-to-r from-green-900/20 to-emerald-900/20 border border-green-500/30 hover:border-green-400 hover:from-green-900/40 hover:to-emerald-900/40 hover:shadow-[0_0_20px_rgba(34,197,94,0.2)] !rounded-lg sm:!rounded-xl !text-left !px-3 sm:!px-4 !py-4 sm:!py-4 transition-all duration-300 group"
-                    >
-                      <div className="flex items-center gap-3 flex-1">
-                        <div className="flex items-center justify-center h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                          <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 6H6.28l-.31-1.243A1 1 0 005 4H3z" />
-                          </svg>
-                        </div>
-                        <div>
-                          <p className="text-sm font-normal text-white group-hover:text-green-300 transition-colors">Shop Amazing Products</p>
-                          <p className="text-xs text-white/60 group-hover:text-white/80 transition-colors">Browse & buy from creators</p>
-                        </div>
-                      </div>
-                      <div className="text-green-400 flex-shrink-0 group-hover:translate-x-1 transition-transform duration-300">
-                        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </div>
-                    </Button>
+
 
                     {/* Creator Signup Button */}
                     <Button
@@ -401,7 +379,7 @@ function LoginPageContent() {
                           </svg>
                         </div>
                         <div>
-                          <p className="text-sm font-normal text-white group-hover:text-primary transition-colors">Start Selling Now</p>
+                          <p className="text-sm font-normal text-white group-hover:text-primary transition-colors">Start Monetizing Now</p>
                           <p className="text-xs text-white/60 group-hover:text-white/80 transition-colors">Earn by creating & selling</p>
                         </div>
                       </div>
