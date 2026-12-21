@@ -167,7 +167,7 @@ export default function Navigation() {
               <div className="flex-shrink-0">
                 <a href="https://www.loka.media" target="_blank" rel="noopener noreferrer">
                   <Image
-                    src="/loka-coin-logo.png"
+                    src="/Loka-s-color x3 1.png"
                     alt="Loka"
                     width={130}
                     height={44}

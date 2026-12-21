@@ -1175,7 +1175,7 @@ function CategoryCard({ category, onSelect }: any) {
 
   return (
     <div
-      className="bg-black border border-white/15 hover:border-primary/60 rounded-2xl overflow-hidden group hover:shadow-[0_15px_35px_rgba(5,223,114,0.25)] hover:translate-y-[-4px] transition-transform transition-shadow duration-300 cursor-pointer"
+      className="bg-black border border-white/15 hover:border-primary/60 rounded-2xl overflow-hidden group hover:shadow-[0_15px_35px_rgba(var(--primary-rgb),0.25)] hover:translate-y-[-4px] transition-transform transition-shadow duration-300 cursor-pointer"
       onClick={() => onSelect({ ...category, title: displayTitle, image_url: coverImage })}
     >
       <div className="aspect-square relative overflow-hidden bg-black">
@@ -1626,7 +1626,7 @@ function SubcategorySelection({ category, products, loading, onSelectSubcategory
             return (
               <div
                 key={subcat.id}
-                className="bg-black border border-white/15 hover:border-primary/60 rounded-2xl overflow-hidden group hover:shadow-[0_15px_35px_rgba(5,223,114,0.25)] hover:translate-y-[-4px] transition-transform transition-shadow duration-300 cursor-pointer"
+                className="bg-black border border-white/15 hover:border-primary/60 rounded-2xl overflow-hidden group hover:shadow-[0_15px_35px_rgba(var(--primary-rgb),0.25)] hover:translate-y-[-4px] transition-transform transition-shadow duration-300 cursor-pointer"
                 onClick={() => onSelectSubcategory(subcat)}
               >
                 <div className="aspect-square relative overflow-hidden bg-black">
