@@ -176,8 +176,8 @@ export default function TrendingProductsSlider({
                     }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <span className="absolute top-2.5 right-2.5 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/85 text-black backdrop-blur-sm shadow-sm">
-                    {brand}
+                  <span className="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/80 text-primary border border-primary/40 backdrop-blur-sm shadow-sm">
+                    {["Best Seller", "Top Margin", "Quick Launch", "Trending", "Creator Pick", "Fan Favorite", "Hot Drop"][idx % 7]}
                   </span>
                 </div>
                 <div className="p-3.5 flex-1 flex flex-col justify-between w-full">
