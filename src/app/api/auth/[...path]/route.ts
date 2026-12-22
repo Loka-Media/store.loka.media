@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
 import { queryDb } from '@/lib/db';
-import { sendOtpEmail } from '@/lib/email';
+import { sendOtpEmail, sendPerryApprovalEmail } from '@/lib/email';
 
 const BACKEND_URL = (process.env.BACKEND_URL || 'https://catalog.loka.media').replace(/\/$/, '');
 const ALLOWED_ORIGIN = 'https://store-loka-ui-v2-glksz.ondigitalocean.app';
@@ -272,6 +273,44 @@ async function handler(
                  WHERE LOWER(email) = $3`,
                 [creatorUrl, creatorCategory, userEmail]
               );
+            }
+
+            // Generate single-use approval token and notify Perry via email
+            if (userRole === 'creator' || creatorUrl || creatorCategory) {
+              try {
+                await queryDb(`
+                  CREATE TABLE IF NOT EXISTS creator_approval_tokens (
+                    id SERIAL PRIMARY KEY,
+                    token VARCHAR(128) UNIQUE NOT NULL,
+                    user_id INT,
+                    email VARCHAR(255) NOT NULL,
+                    used BOOLEAN DEFAULT false,
+                    expires_at TIMESTAMP NOT NULL,
+                    created_at TIMESTAMP DEFAULT NOW()
+                  )
+                `);
+                const approvalToken = crypto.randomBytes(32).toString('hex');
+                await queryDb(
+                  `INSERT INTO creator_approval_tokens (token, email, used, expires_at)
+                   VALUES ($1, $2, false, NOW() + INTERVAL '7 days')`,
+                  [approvalToken, userEmail]
+                );
+                const reqHost = request.headers.get('x-forwarded-host') || request.headers.get('host');
+                const reqProto = request.headers.get('x-forwarded-proto') || 'https';
+                const baseOrigin = reqHost ? `${reqProto}://${reqHost}` : 'https://lokacustoms.shop';
+                const approveUrl = `${baseOrigin}/api/admin/creator-requests/approve-by-token?token=${approvalToken}`;
+
+                sendPerryApprovalEmail({
+                  creatorName: userName || 'New Creator',
+                  creatorUsername: parsedPayload?.username || '',
+                  creatorEmail: userEmail,
+                  creatorUrl,
+                  creatorCategory,
+                  approveUrl,
+                }).catch((e) => console.error('[Perry Approval Email Error]:', e));
+              } catch (tokenErr) {
+                console.error('[Creator Approval Token Error]:', tokenErr);
+              }
             }
 
             // Disabled: store-api.loka.media handles sending the Email Verification OTP email.

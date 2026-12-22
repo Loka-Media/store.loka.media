@@ -16,7 +16,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import SupportChatbot from "@/components/support/SupportChatbot";
 
 export const metadata: Metadata = {
-  title: "Loka - Custom Brands Studio",
+  title: "Loka = Monetize. Everywhere. 💰",
   description:
     "Create fire designs. Launch your brands. Sell everywhere.",
   keywords:

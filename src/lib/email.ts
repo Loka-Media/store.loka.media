@@ -404,3 +404,75 @@ export const sendOrderCancellationEmail = async ({
     return { success: false, error: error?.message || 'Failed to send cancellation email' };
   }
 };
+
+export interface PerryApprovalEmailOptions {
+  creatorName: string;
+  creatorUsername: string;
+  creatorEmail: string;
+  creatorUrl?: string | null;
+  creatorCategory?: string | null;
+  approveUrl: string;
+}
+
+export const sendPerryApprovalEmail = async ({
+  creatorName,
+  creatorUsername,
+  creatorEmail,
+  creatorUrl,
+  creatorCategory,
+  approveUrl,
+}: PerryApprovalEmailOptions) => {
+  const perryEmail = process.env.PERRY_APPROVAL_EMAIL || 'perry@loka.media';
+  const subject = `New Creator Signup: ${creatorName} (@${creatorUsername}) - Approval Required`;
+
+  const html = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 32px; border-radius: 16px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <img src="https://lokacustoms.shop/Loka-s-color%20x3%201.png" alt="Loka" style="height: 44px; width: auto; display: inline-block; margin-bottom: 6px;" />
+      </div>
+
+      <h2 style="color: ${BRAND_COLOR}; font-size: 20px; margin-bottom: 12px;">New Creator Registration</h2>
+      <p style="font-size: 14px; color: #cccccc; line-height: 1.6;">
+        Hi Perry, a new creator has signed up on <strong>Loka</strong> and is waiting for your review and approval.
+      </p>
+
+      <div style="background-color: #161616; border: 1px solid #2a2a2a; border-radius: 10px; padding: 18px; margin: 20px 0;">
+        <p style="margin: 0 0 8px 0; font-size: 13px; color: #aaaaaa;"><strong style="color: #ffffff;">Name:</strong> ${creatorName}</p>
+        <p style="margin: 0 0 8px 0; font-size: 13px; color: #aaaaaa;"><strong style="color: #ffffff;">Shop Name:</strong> @${creatorUsername}</p>
+        <p style="margin: 0 0 8px 0; font-size: 13px; color: #aaaaaa;"><strong style="color: #ffffff;">Email:</strong> <a href="mailto:${creatorEmail}" style="color: ${BRAND_COLOR}; text-decoration: none;">${creatorEmail}</a></p>
+        ${creatorCategory ? `<p style="margin: 0 0 8px 0; font-size: 13px; color: #aaaaaa;"><strong style="color: #ffffff;">Category:</strong> ${creatorCategory}</p>` : ''}
+        ${creatorUrl ? `<p style="margin: 0; font-size: 13px; color: #aaaaaa;"><strong style="color: #ffffff;">Instagram / Social:</strong> <a href="${creatorUrl}" style="color: ${BRAND_COLOR}; text-decoration: none;">${creatorUrl}</a></p>` : ''}
+      </div>
+
+      <div style="text-align: center; margin: 28px 0;">
+        <a href="${approveUrl}" style="display: inline-block; background-color: ${BRAND_COLOR}; color: #000000; padding: 14px 32px; text-decoration: none; font-weight: 800; font-size: 15px; border-radius: 10px;">
+          Approve Creator ✓
+        </a>
+      </div>
+
+      <p style="font-size: 12px; color: #777777; text-align: center; margin: 0 0 16px 0;">
+        Clicking this button will immediately approve this creator (no login required). This is a single-use secure link.
+      </p>
+
+      <hr style="border: none; border-top: 1px solid #222222; margin: 20px 0;" />
+      <p style="font-size: 11px; color: #666666; text-align: center; margin: 0;">
+        © 2027 Loka. All rights reserved.
+      </p>
+    </div>
+  `;
+
+  try {
+    const transporter = getMailTransporter();
+    const info = await transporter.sendMail({
+      from: getSenderAddress(),
+      to: perryEmail,
+      subject,
+      html,
+    });
+    console.log(`[Perry Approval Email Sent] To: ${perryEmail}, Creator: ${creatorEmail}, MessageId: ${info.messageId}`);
+    return { success: true, data: info };
+  } catch (error: any) {
+    console.error('[Perry Approval Email Exception]', error);
+    return { success: false, error: error?.message || 'Failed to send Perry approval email' };
+  }
+};
