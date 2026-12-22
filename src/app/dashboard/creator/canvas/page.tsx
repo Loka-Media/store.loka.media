@@ -1065,7 +1065,29 @@ function CanvasContent() {
             )
           : formattedMockups;
 
-        setMockupUrls(filtered.length > 0 ? filtered : formattedMockups);
+        const finalMockups = filtered.length > 0 ? filtered : formattedMockups;
+
+        // If Printify returns only a single mockup (e.g. label-only view on multi-item gift sets),
+        // preserve the base product's images so all product elements remain visible in the preview.
+        if (finalMockups.length <= 1 && Array.isArray(selectedProduct?.images) && selectedProduct.images.length > 0) {
+          const existingUrls = new Set(finalMockups.map((m: any) => m.url).filter(Boolean));
+          const baseImages = selectedProduct.images
+            .map((img: any, idx: number) => {
+              const url = typeof img === 'string' ? img : (img?.src || img?.url || '');
+              return {
+                url,
+                placement: idx === 0 ? 'front' : `angle-${idx}`,
+                variant_ids: [],
+                title: idx === 0 ? 'Product Overview' : `Angle View ${idx}`,
+                option: idx === 0 ? 'Product Overview' : `Angle View ${idx}`,
+                option_group: 'Base Product',
+              };
+            })
+            .filter((m: any) => m.url && !existingUrls.has(m.url));
+          setMockupUrls([...finalMockups, ...baseImages]);
+        } else {
+          setMockupUrls(finalMockups);
+        }
         setMockupStatus('Mockups loaded successfully!');
         toast.success('Preview mockups generated successfully!');
       } else {
