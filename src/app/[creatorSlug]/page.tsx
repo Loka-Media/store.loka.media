@@ -623,17 +623,49 @@ function CreatorShopContent() {
         }
       `}</style>
 
-      {creator && (
-        <CreatorHero
-          creatorName={creator.name}
-          creatorUsername={creator.username}
-          avatarUrl={creator.profileImg || creator.profile_img || undefined}
-          isVerified={false}
-          tagline="Exclusive drops and curated essentials."
-          productCount={products.length}
-          categoryCount={displayCategories.length}
-        />
-      )}
+      {creator && (() => {
+        let customBio = '';
+        let customBanner = '';
+        let customColor = '';
+        if (typeof window !== 'undefined') {
+          try {
+            const raw = localStorage.getItem(`shop_customisation_${creator.username}`);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              customBio = parsed.bio || '';
+              customBanner = parsed.bannerUrl || '';
+              customColor = parsed.color || '';
+            }
+          } catch {
+            // Ignore
+          }
+        }
+        return (
+          <>
+            {customBanner && (
+              <div
+                className="w-full h-40 sm:h-56 overflow-hidden border-b-2"
+                style={{ borderColor: customColor || '#e5c158' }}
+              >
+                <img
+                  src={customBanner}
+                  alt={`${creator.name} Shop Banner`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <CreatorHero
+              creatorName={creator.name}
+              creatorUsername={creator.username}
+              avatarUrl={creator.profileImg || creator.profile_img || undefined}
+              isVerified={false}
+              tagline={customBio || "Exclusive drops and curated essentials."}
+              productCount={products.length}
+              categoryCount={displayCategories.length}
+            />
+          </>
+        );
+      })()}
 
       <div className="bg-black border-b border-white/10 relative z-40 filter-section-animate">
         <div className="max-w-7xl mx-auto px-4 py-4 sm:py-8 overflow-visible">
