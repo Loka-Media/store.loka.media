@@ -65,7 +65,7 @@ export function EnhancedDashboardHeader({
       <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-6 pt-4">
         <div className="flex-1">
           <div className="mb-3">
-            <GradientTitle text="Creator Dashboard" size="sm" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl" />
+            <GradientTitle text="My Shop Dashboard" size="sm" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl" />
             <p className="mt-2 text-sm sm:text-base text-gray-400 font-medium">
               Manage your products, integrations, and store performance
             </p>

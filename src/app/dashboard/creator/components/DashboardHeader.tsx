@@ -19,7 +19,7 @@ export function DashboardHeader({ connection, onConnectPrintful }: DashboardHead
       <div className="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row justify-between sm:items-center">
           <div className="mb-4 sm:mb-0">
-            <h1 className="text-3xl font-extrabold text-white tracking-tight">Creator Dashboard</h1>
+            <h1 className="text-3xl font-extrabold text-white tracking-tight">My Shop Dashboard</h1>
             <p className="mt-1 text-base text-gray-400">
               Manage your products, integrations, and sales performance. 
             </p>

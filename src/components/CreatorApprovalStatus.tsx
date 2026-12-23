@@ -73,7 +73,7 @@ export default function CreatorApprovalStatus() {
                 className="mt-4 inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors"
               >
                 <CheckCircle className="w-4 h-4 mr-2" />
-                Access Creator Dashboard
+                Access My Shop Dashboard
               </button>
             )}
           </div>

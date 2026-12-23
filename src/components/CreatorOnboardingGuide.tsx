@@ -84,7 +84,7 @@ export default function CreatorOnboardingGuide() {
               </div>
               <div>
                 <span className="text-[10px] uppercase tracking-wider font-bold text-amber-400">
-                  Creator Hub Guide ({stepIndex + 1}/{STEPS.length})
+                  My Shop Guide ({stepIndex + 1}/{STEPS.length})
                 </span>
                 <h3 className="text-sm font-bold text-white leading-tight">{currentStep.title}</h3>
               </div>

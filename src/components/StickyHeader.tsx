@@ -132,7 +132,7 @@ export default function StickyHeader() {
                         href="/dashboard/creator"
                         className="text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-300"
                       >
-                        Creator Hub
+                        My Shop
                       </Link>
                     )}
 
@@ -277,7 +277,7 @@ export default function StickyHeader() {
                       className="text-gray-300 hover:text-white hover:bg-white/10 block px-4 py-3 rounded-lg text-base font-semibold transition-all duration-300"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      Creator Hub
+                      My Shop
                     </Link>
                   )}
 

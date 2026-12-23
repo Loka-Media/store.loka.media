@@ -207,7 +207,7 @@ export default function Navigation() {
                             className="text-white px-0 py-2 text-sm font-medium hover:opacity-80 transition-opacity flex items-center gap-1.5"
                             style={{ color: "var(--nav-text)" }}
                           >
-                            <span>Creator Hub</span>
+                            <span>My Shop</span>
                             <span className="text-[10px] bg-green-500/20 text-green-400 border border-green-500/30 px-1.5 py-0.5 rounded-full font-extrabold">2/2 ✓</span>
                           </Link>
                         ) : user?.creatorStatus === "pending" ? (
@@ -215,9 +215,9 @@ export default function Navigation() {
                             href="/dashboard/creator"
                             className="text-white px-0 py-2 text-sm font-medium hover:opacity-80 transition-opacity flex items-center gap-1.5"
                             style={{ color: "var(--nav-text)" }}
-                            title="Creator Hub (Pending Approval — Draft Mode)"
+                            title="My Shop (Pending Approval — Draft Mode)"
                           >
-                            <span>Creator Hub</span>
+                            <span>My Shop</span>
                             <span className="text-[10px] bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 px-1.5 py-0.5 rounded-full font-extrabold">1/2</span>
                           </Link>
                         ) : user?.creatorStatus === "rejected" ? (
@@ -397,7 +397,7 @@ export default function Navigation() {
                                   <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse" />
                                   Waiting for approval
                                 </div>
-                                <div className="text-[10px] text-gray-400">Admin review in progress. Creator Hub will unlock upon approval.</div>
+                                <div className="text-[10px] text-gray-400">Admin review in progress. My Shop will unlock upon approval.</div>
                                 <button
                                   onClick={handleCheckStatus}
                                   disabled={checkingStatus}
@@ -416,7 +416,7 @@ export default function Navigation() {
                               <div className="space-y-2">
                                 <div className="p-2 rounded-lg bg-green-500/10 border border-green-500/30 text-green-200 space-y-1">
                                   <div className="font-bold text-green-300 flex justify-between items-center">
-                                    <span>Creator Hub</span>
+                                    <span>My Shop</span>
                                     <span className="text-[10px] bg-green-400/20 text-green-300 px-1.5 py-0.5 rounded font-mono font-bold">2/2 ✓</span>
                                   </div>
                                   <div className="text-[11px] text-green-400 font-semibold">
@@ -692,7 +692,7 @@ export default function Navigation() {
                         style={{ color: "var(--nav-text)" }}
                         onClick={() => setIsMenuOpen(false)}
                       >
-                        <span>Creator Hub</span>
+                        <span>My Shop</span>
                         <span className="text-[10px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full font-bold">
                           2/2 Approved ✓
                         </span>
