@@ -7,10 +7,10 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
-import { productAPI } from '@/lib/api';
+import { productAPI, cartAPI } from '@/lib/api';
 import { createProductSlug, getValidImageUrl } from '@/lib/utils';
 import { sanitizeProductTitle } from '@/lib/productSanitizer';
 import { useGlobalMarkup } from '@/contexts/GlobalMarkupContext';
@@ -34,6 +34,11 @@ interface CreatorProduct {
 
 export default function EnhancedProductCard({ product, onDelete }: { product: CreatorProduct, onDelete: (productId: number) => void }) {
   const router = useRouter();
+  const [buyingSample, setBuyingSample] = useState(false);
+
+  useEffect(() => {
+    router.prefetch('/cart');
+  }, [router]);
   const { getProductPriceRange } = useGlobalMarkup();
   const { formatPrice } = useCurrency();
   
@@ -244,13 +249,40 @@ export default function EnhancedProductCard({ product, onDelete }: { product: Cr
 
           </div>
           <div className="mt-auto pt-3 sm:pt-4">
-            <div className="w-full border border-primary rounded-full
+            <button
+              type="button"
+              disabled={buyingSample}
+              onClick={async (e) => {
+                e.stopPropagation();
+                if (buyingSample) return;
+                setBuyingSample(true);
+                try {
+                  let variantId = (product as any).variants?.[0]?.id || (product as any).default_variant_id;
+                  if (!variantId) {
+                    const res: any = await productAPI.getProduct(String(product.id));
+                    const detail = res?.data || res?.product || res;
+                    variantId = detail?.variants?.[0]?.id;
+                  }
+                  if (!variantId) {
+                    router.push(`/products/${createProductSlug(product.name, product.id)}`);
+                    return;
+                  }
+                  await cartAPI.addToCart(Number(variantId), 1);
+                  router.push('/cart');
+                } catch {
+                  router.push(`/products/${createProductSlug(product.name, product.id)}`);
+                } finally {
+                  setBuyingSample(false);
+                }
+              }}
+              className="w-full border border-primary hover:bg-primary/10 rounded-full
                   py-2
                   sm:py-2.5
                   md:py-3
                   lg:py-3
                   xl:py-3
-                  text-center">
+                  text-center transition-colors disabled:opacity-50"
+            >
               <span className="text-primary
                      text-[11px]
                      sm:text-xs
@@ -258,9 +290,9 @@ export default function EnhancedProductCard({ product, onDelete }: { product: Cr
                      lg:text-sm
                      xl:text-base
                      font-semibold">
-                Click to View product
+                {buyingSample ? 'Adding...' : 'Buy a Sample'}
               </span>
-            </div>
+            </button>
           </div>
         </div>
       </div>
