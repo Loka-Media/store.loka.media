@@ -414,11 +414,46 @@ function CanvasContent() {
           }
           product.providers = providers;
 
-          // Select print provider: if existing product has saved print provider and it exists in providers, use it
+          // Auto-select best print provider:
+          // 1. Prioritize product availability & widest/full shipping coverage across supported regions
+          // 2. Among eligible providers, pick the one with the lowest comparable Loka base cost
+          const selectBestProvider = (list: any[]) => {
+            if (!Array.isArray(list) || list.length === 0) return undefined;
+            const scored = list.map((p: any, idx: number) => {
+              const isAvailable = p.is_available !== false && p.available !== false && p.in_stock !== false;
+              const regionCount = Array.isArray(p.shipping_regions)
+                ? p.shipping_regions.length
+                : Array.isArray(p.countries)
+                ? p.countries.length
+                : Array.isArray(p.regions)
+                ? p.regions.length
+                : typeof p.shipping_countries_count === 'number'
+                ? p.shipping_countries_count
+                : (p.ships_worldwide || p.global_shipping) ? 999 : 0;
+              const rawCost = p.base_cost ?? p.min_cost ?? p.cost ?? p.price ?? p.starting_price;
+              const baseCost = typeof rawCost === 'number' && !Number.isNaN(rawCost)
+                ? rawCost
+                : (typeof rawCost === 'string' && !Number.isNaN(parseFloat(rawCost)) ? parseFloat(rawCost) : Number.MAX_SAFE_INTEGER);
+              return { p, idx, isAvailable, regionCount, baseCost };
+            });
+
+            scored.sort((a, b) => {
+              if (a.isAvailable !== b.isAvailable) return a.isAvailable ? -1 : 1;
+              if (a.regionCount !== b.regionCount) return b.regionCount - a.regionCount;
+              if (a.baseCost !== b.baseCost) return a.baseCost - b.baseCost;
+              return a.idx - b.idx;
+            });
+
+            return scored[0]?.p?.id;
+          };
+
+          // Select print provider: if existing product has saved print provider and it exists in providers, use it;
+          // otherwise automatically assign the best eligible provider.
           const savedProviderId = existingProductData?.printify_print_provider_id;
+          const autoProviderId = selectBestProvider(providers);
           const defaultProviderId = (savedProviderId && providers.some((p: any) => p.id === savedProviderId))
             ? savedProviderId
-            : (product.print_provider_id || product.printProviderId || providers[0]?.id);
+            : (autoProviderId || product.print_provider_id || product.printProviderId || providers[0]?.id);
 
           product.print_provider_id = defaultProviderId;
           product.printProviderId = defaultProviderId;

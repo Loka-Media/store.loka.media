@@ -3278,8 +3278,8 @@ const UnifiedCanvasPDP: React.FC<UnifiedCanvasPDPProps> = ({
 
                 {openAccordions.variants && (
                   <div className="space-y-6 pt-3 animate-fadeIn">
-                    {/* Print Provider Select */}
-                    {selectedProduct?.providers && selectedProduct.providers.length > 0 && (
+                    {/* Print Provider Select (hidden — auto-selected by system) */}
+                    {false && selectedProduct?.providers && selectedProduct.providers.length > 0 && (
                       <div className="space-y-3 pb-4 border-b border-white/5">
                         <div className="flex items-center justify-between">
                           <label className="text-xs sm:text-sm font-semibold text-gray-300 flex items-center gap-1.5">
