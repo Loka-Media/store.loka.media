@@ -189,6 +189,7 @@ export default function Navigation() {
                   >
                     Discover
                   </Link>
+                  */}
                   <Link
                     href="/trendsetters"
                     className="text-white px-0 py-2 text-sm font-medium hover:opacity-80 transition-opacity"
@@ -196,7 +197,6 @@ export default function Navigation() {
                   >
                     Trendsetters
                   </Link>
-                  */}
 
                   {isAuthenticated ? (
                     <>
@@ -423,6 +423,15 @@ export default function Navigation() {
                                     ✅ Approved & Active
                                   </div>
                                 </div>
+
+                                <Link
+                                  href="/?claim=true"
+                                  onClick={() => setIsProfileHovered(false)}
+                                  className="w-full flex items-center justify-between px-3 py-2 bg-white/10 hover:bg-white/15 border border-white/15 rounded-lg text-white font-bold text-xs transition-colors"
+                                >
+                                  <span>Create Your Store</span>
+                                  <Plus className="w-3.5 h-3.5 text-primary" />
+                                </Link>
 
                                 <Link
                                   href="/dashboard/myshop/catalog"
@@ -672,6 +681,7 @@ export default function Navigation() {
               >
                 Discover
               </Link>
+              */}
               <Link
                 href="/trendsetters"
                 className="text-white font-medium block px-4 py-2 rounded-lg hover:opacity-80 transition-opacity"
@@ -680,7 +690,6 @@ export default function Navigation() {
               >
                 Trendsetters
               </Link>
-              */}
 
               {isAuthenticated ? (
                 <>

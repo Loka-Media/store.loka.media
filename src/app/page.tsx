@@ -19,7 +19,10 @@ export default function Home() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (isAuthenticated && user && user.role === "creator" && user.username) {
+    const isClaimMode =
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("claim") === "true";
+    if (!isClaimMode && isAuthenticated && user && user.role === "creator" && user.username) {
       router.replace("/dashboard/myshop");
     }
   }, [isAuthenticated, user, router]);
