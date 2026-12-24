@@ -3,6 +3,7 @@
 import { Package, Plus, Loader2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import GradientTitle from "@/components/ui/GradientTitle";
+import { useAuth } from "@/contexts/AuthContext";
 import EnhancedProductCard from "./EnhancedProductCard";
 import CreativeLoader from "@/components/CreativeLoader";
 
@@ -23,6 +24,15 @@ interface ProductsSectionProps {
 }
 
 export function EnhancedProductsSection({ products, loading, onDelete }: ProductsSectionProps) {
+  const { user } = useAuth();
+  const activeSlug =
+    typeof window !== "undefined" ? localStorage.getItem("active_shop_slug") : null;
+  const isSecondaryStore =
+    Boolean(activeSlug && user?.username && activeSlug.toLowerCase() !== user.username.toLowerCase());
+  const displayedProducts = isSecondaryStore
+    ? products.filter((p: any) => (p.shop_slug || "").toLowerCase() === activeSlug!.toLowerCase())
+    : products;
+
   return (
     <div className="border-t border-white/10 pt-12">
       <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -32,7 +42,7 @@ export function EnhancedProductsSection({ products, loading, onDelete }: Product
           className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl"
         />
 
-        {products.length > 0 && (
+        {displayedProducts.length > 0 && (
           <Link
             href="/dashboard/myshop/products"
             className="w-full sm:w-auto inline-flex items-center justify-center
@@ -55,7 +65,7 @@ export function EnhancedProductsSection({ products, loading, onDelete }: Product
 
       {loading ? (
         <CreativeLoader variant="product" message="Loading your products..." />
-      ) : products.length === 0 ? (
+      ) : displayedProducts.length === 0 ? (
         <div className="gradient-border-white-bottom p-8 sm:p-12 flex flex-col items-center justify-center text-center">
           <div className="text-orange-400 mb-6">
             <Package className="mx-auto h-16 w-16 sm:h-20 sm:w-20" />
@@ -77,7 +87,7 @@ export function EnhancedProductsSection({ products, loading, onDelete }: Product
       ) : (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-            {products.slice(0, 8).map((product) => (
+            {displayedProducts.slice(0, 8).map((product) => (
               <EnhancedProductCard key={product.id} product={product} onDelete={onDelete} />
             ))}
           </div>
@@ -88,7 +98,7 @@ export function EnhancedProductsSection({ products, loading, onDelete }: Product
                 href="/dashboard/myshop/products"
                 className="inline-flex items-center px-6 sm:px-8 py-3 sm:py-4 bg-white/10 border border-white/20 text-white font-bold rounded-lg hover:bg-white/20 transition-all text-sm sm:text-base"
               >
-                View All {products.length} Products
+                View All {displayedProducts.length} Products
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </div>
