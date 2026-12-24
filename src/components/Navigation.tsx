@@ -368,7 +368,7 @@ export default function Navigation() {
                               <div className="flex-1 min-w-0">
                                 <div className="font-bold text-sm text-white truncate">{user?.name || user?.email}</div>
                                 {user?.username && (
-                                  <span className="text-[11px] text-gray-400 font-mono">@{user.username}</span>
+                                  <span className="text-[11px] text-gray-400 font-mono">@{currentSlug || user.username}</span>
                                 )}
                               </div>
 

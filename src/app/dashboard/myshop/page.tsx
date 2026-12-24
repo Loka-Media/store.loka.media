@@ -37,11 +37,35 @@ export default function CreatorDashboard() {
           />
 
           <div className="mt-8 sm:mt-12">
-            <EnhancedStatsCards stats={stats} />
-            <EnhancedQuickActions />
-            <EnhancedAnalyticsSection selectedCreatorId={selectedCreatorId} stats={stats} />
-            <ShopCustomisationSection />
-            <EnhancedProductsSection products={products} loading={loading} onDelete={deleteProduct} />
+            {(() => {
+              const activeSlug =
+                typeof window !== "undefined" ? localStorage.getItem("active_shop_slug") : null;
+              const isSecondaryStore = Boolean(
+                activeSlug && user?.username && activeSlug.toLowerCase() !== user.username.toLowerCase()
+              );
+              const displayedProducts = isSecondaryStore
+                ? products.filter((p: any) => (p.shop_slug || "").toLowerCase() === activeSlug!.toLowerCase())
+                : products;
+              const displayedStats = isSecondaryStore
+                ? {
+                    ...stats,
+                    totalProducts: displayedProducts.length,
+                    activeProducts: displayedProducts.filter((p: any) => p.is_active || p.status === "active").length,
+                    totalSales: 0,
+                    totalRevenue: 0,
+                  }
+                : stats;
+
+              return (
+                <>
+                  <EnhancedStatsCards stats={displayedStats} />
+                  <EnhancedQuickActions />
+                  <EnhancedAnalyticsSection selectedCreatorId={selectedCreatorId} stats={displayedStats} />
+                  <ShopCustomisationSection />
+                  <EnhancedProductsSection products={displayedProducts} loading={loading} onDelete={deleteProduct} />
+                </>
+              );
+            })()}
           </div>
         </div>
       </div>
