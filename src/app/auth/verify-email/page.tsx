@@ -84,9 +84,9 @@ function VerifyEmailPageContent() {
 
       if (loggedIn) {
         toast.success('Welcome to your Creator Hub!');
-        router.push('/dashboard/creator/catalog');
+        router.push('/dashboard/myshop/catalog');
       } else {
-        router.push('/dashboard/creator/catalog');
+        router.push('/dashboard/myshop/catalog');
       }
     } catch (error: unknown) {
       toast.error(extractErrorMessage(error, 'Verification failed'));

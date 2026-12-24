@@ -30,7 +30,7 @@ export function ProductsSection({ products, loading, onDelete }: ProductsSection
           Your Products
         </h2>
         <Link
-          href="/dashboard/creator/products"
+          href="/dashboard/myshop/products"
           className="text-orange-500 hover:text-orange-400 text-sm font-medium flex items-center transition-colors duration-200"
         >
           View all products
@@ -54,7 +54,7 @@ export function ProductsSection({ products, loading, onDelete }: ProductsSection
             </p>
             <div className="mt-8">
               <Link
-                href="/dashboard/creator/products/create"
+                href="/dashboard/myshop/products/create"
                 className="inline-flex items-center px-8 py-3 border border-transparent shadow-sm text-base font-medium rounded-full text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 transition-all duration-200 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5 mr-2" />

@@ -6,13 +6,13 @@ import Link from 'next/link';
 export function QuickActions() {
   const actions = [
     {
-      href: '/dashboard/creator/catalog',
+      href: '/dashboard/myshop/catalog',
       icon: ShoppingBag,
       title: 'Custom Catalog',
       description: 'Customizable products',
     },
     {
-      href: '/dashboard/creator/loka-products',
+      href: '/dashboard/myshop/loka-products',
       icon: Store,
       title: 'Loka Products',
       description: 'Browse & publish products',

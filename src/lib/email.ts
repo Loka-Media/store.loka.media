@@ -69,7 +69,7 @@ export const sendNodemailerEmail = async ({ to, name, type, appUrl, otp }: SendE
   const recipientName = name || 'Creator';
   const rawBaseUrl = appUrl || process.env.FRONTEND_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://store-loka-ui-v2-glksz.ondigitalocean.app';
   const baseUrl = rawBaseUrl.replace(/\/$/, '');
-  const creatorLoginUrl = `${baseUrl}/auth/login?redirect=/dashboard/creator`;
+  const creatorLoginUrl = `${baseUrl}/auth/login?redirect=/dashboard/myshop`;
 
   let subject = '';
   let html = '';

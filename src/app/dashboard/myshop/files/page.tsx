@@ -465,7 +465,7 @@ function FilesPageContent() {
           <div className="flex items-center justify-between py-3 sm:py-6">
             <div className="flex items-center gap-4 w-full justify-between">
               <Link
-                href="/dashboard/creator"
+                href="/dashboard/myshop"
                 className="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-white/70 hover:text-white transition-colors rounded-lg hover:bg-white/5 -ml-2 sm:ml-0"
               >
                 <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-1.5 sm:mr-2" />

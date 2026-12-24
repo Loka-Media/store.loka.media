@@ -353,7 +353,7 @@ export default function ProfilePage() {
             <div className="flex items-center gap-2">
               {user?.role !== 'admin' && (user?.role === 'creator' || user?.creatorStatus === 'approved') && (
                 <Link
-                  href="/dashboard/creator/catalog"
+                  href="/dashboard/myshop/catalog"
                   className="inline-flex items-center px-3.5 py-1.5 bg-primary hover:bg-primary-hover text-black font-bold rounded-lg transition-all text-xs sm:text-sm gap-1.5 whitespace-nowrap shadow-md shadow-primary/20"
                 >
                   <Plus className="w-4 h-4" />

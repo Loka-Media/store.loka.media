@@ -20,7 +20,7 @@ export default function Home() {
 
   useEffect(() => {
     if (isAuthenticated && user && user.role === "creator" && user.username) {
-      router.replace("/dashboard/creator");
+      router.replace("/dashboard/myshop");
     }
   }, [isAuthenticated, user, router]);
 

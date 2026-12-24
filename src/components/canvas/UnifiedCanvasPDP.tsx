@@ -953,17 +953,17 @@ const UnifiedCanvasPDP: React.FC<UnifiedCanvasPDPProps> = ({
         if (saved) {
           const { categoryId, subcategoryId } = JSON.parse(saved);
           if (categoryId && subcategoryId) {
-            router.push(`/dashboard/creator/catalog?category=${categoryId}&subcategory=${subcategoryId}`);
+            router.push(`/dashboard/myshop/catalog?category=${categoryId}&subcategory=${subcategoryId}`);
             return;
           } else if (categoryId) {
-            router.push(`/dashboard/creator/catalog?category=${categoryId}`);
+            router.push(`/dashboard/myshop/catalog?category=${categoryId}`);
             return;
           }
         }
       } catch (e) {
         console.error("Error reading last catalog state in canvas:", e);
       }
-      router.push("/dashboard/creator/catalog");
+      router.push("/dashboard/myshop/catalog");
     }
   };
   // Mobile accordion state

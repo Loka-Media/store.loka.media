@@ -42,9 +42,9 @@ const QuickDesignTools: React.FC<QuickDesignToolsProps> = ({
   const handleUploadClick = () => {
     const activeId = blueprintId || productId;
     const returnUrl = activeId
-      ? `/dashboard/creator/canvas?blueprintId=${activeId}`
-      : '/dashboard/creator/canvas';
-    router.push(`/dashboard/creator/files?returnTo=${encodeURIComponent(returnUrl)}`);
+      ? `/dashboard/myshop/canvas?blueprintId=${activeId}`
+      : '/dashboard/myshop/canvas';
+    router.push(`/dashboard/myshop/files?returnTo=${encodeURIComponent(returnUrl)}`);
   };
 
   const confirmDelete = async () => {
@@ -178,7 +178,7 @@ const QuickDesignTools: React.FC<QuickDesignToolsProps> = ({
               Upload your design files to get started
             </p>
             <Link
-              href="/dashboard/creator/files"
+              href="/dashboard/myshop/files"
               className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold rounded-lg hover:from-orange-600 hover:to-orange-700 transition-all hover:shadow-[0_10px_30px_rgba(255,133,27,0.3)]"
             >
               <Upload className="w-4 h-4 sm:w-5 sm:h-5" />

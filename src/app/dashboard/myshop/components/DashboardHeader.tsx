@@ -27,7 +27,7 @@ export function DashboardHeader({ connection, onConnectPrintful }: DashboardHead
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/dashboard/creator/products"
+              href="/dashboard/myshop/products"
               className="inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md text-gray-300 bg-gray-800 hover:bg-gray-700 hover:border-orange-500 transition-colors"
             >
               <Package className="w-4 h-4 mr-2" />

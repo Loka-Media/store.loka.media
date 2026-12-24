@@ -22,7 +22,7 @@ export default function AdminProtectedRoute({ children }: AdminProtectedRoutePro
 
     if (user.role !== 'admin') {
       if (user.role === 'creator' && user.creatorStatus === 'approved') {
-        router.replace('/dashboard/creator');
+        router.replace('/dashboard/myshop');
       } else {
         router.replace('/dashboard');
       }

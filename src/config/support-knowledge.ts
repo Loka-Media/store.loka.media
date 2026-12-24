@@ -359,7 +359,7 @@ All transactions use bank-level 256-bit SSL encryption. We never store credit ca
     title: 'Creator Earnings & Payout Schedule',
     category: 'creator',
     content: `Creators earn the markup they set on each product above the platform base cost. Earnings accumulate in the creator's wallet and can be withdrawn via Stripe Connect or PayPal once the minimum threshold is met. Payouts are processed on a regular monthly schedule.`,
-    source: '/help, /dashboard/creator/payouts',
+    source: '/help, /dashboard/myshop/payouts',
     tags: ['creator earnings', 'payouts', 'creator profit', 'when do creators get paid', 'stripe connect'],
     lastUpdated: '2026-10-06'
   },

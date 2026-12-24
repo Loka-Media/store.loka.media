@@ -40,7 +40,7 @@ function CreatorSignupContent() {
   useEffect(() => {
     if (!authLoading && user) {
       if (user.role === "creator") {
-        router.replace("/dashboard/creator");
+        router.replace("/dashboard/myshop");
       } else {
         router.replace("/products");
       }

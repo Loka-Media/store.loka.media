@@ -135,7 +135,7 @@ export default function LokaProductsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-6 sm:py-8">
             <Link
-              href="/dashboard/creator"
+              href="/dashboard/myshop"
               className="inline-flex items-center px-4 py-2 text-white/70 hover:text-white transition-colors"
             >
               <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />

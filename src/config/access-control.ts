@@ -29,8 +29,8 @@ export const ACCESS_CONTROL_CONFIG: Record<string, RouteConfig> = {
     redirectTo: "/auth/login",
   },
 
-  "/dashboard/creator": {
-    path: "/dashboard/creator",
+  "/dashboard/myshop": {
+    path: "/dashboard/myshop",
     allowedRoles: ["creator"],
     requiresAuth: true,
     bypassEnabled: false,

@@ -18,35 +18,35 @@ export function EnhancedQuickActions() {
   // The LokaProductsIcon import has been removed - do not re-add this card
   const actions = [
     {
-      href: "/dashboard/creator/catalog",
+      href: "/dashboard/myshop/catalog",
       icon: CustomCatalogIcon,
       title: "Design Products",
       description: "Customizable products",
       iconColor: "text-orange-400",
     },
     {
-      href: "/dashboard/creator/files",
+      href: "/dashboard/myshop/files",
       icon: DesignFilesIcon,
       title: "Design Files",
       description: "Manage your assets",
       iconColor: "text-blue-400",
     },
     {
-      href: "/dashboard/creator/orders",
+      href: "/dashboard/myshop/orders",
       icon: TotalProductsIcon,
       title: "Orders",
       description: "Manage & track orders",
       iconColor: "text-emerald-400",
     },
     {
-      href: "/dashboard/creator/earnings",
+      href: "/dashboard/myshop/earnings",
       icon: EarningsIcon,
       title: "Earnings",
       description: "Track commissions & payouts",
       iconColor: "text-yellow-400",
     },
     {
-      href: "/dashboard/creator/settings/stripe",
+      href: "/dashboard/myshop/settings/stripe",
       icon: SettingsIcon,
       title: "Settings",
       description: "Manage Stripe account",
@@ -75,7 +75,7 @@ export function EnhancedQuickActions() {
           >
             <div
               onClick={() => {
-                if (typeof window !== "undefined" && action.href === "/dashboard/creator/catalog") {
+                if (typeof window !== "undefined" && action.href === "/dashboard/myshop/catalog") {
                   try {
                     sessionStorage.removeItem("last_catalog_state");
                   } catch (_) {}

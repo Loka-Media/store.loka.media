@@ -21,8 +21,8 @@ export function QualityProductsSection() {
   const [checkingProducts, setCheckingProducts] = useState<boolean>(true);
 
   const createProductHref = isAuthenticated
-    ? (user?.role === 'admin' ? "/dashboard/admin" : user?.role === 'creator' ? "/dashboard/creator/catalog" : "/dashboard")
-    : "/auth/login?redirect=/dashboard/creator/catalog";
+    ? (user?.role === 'admin' ? "/dashboard/admin" : user?.role === 'creator' ? "/dashboard/myshop/catalog" : "/dashboard")
+    : "/auth/login?redirect=/dashboard/myshop/catalog";
 
   const [expandedSection, setExpandedSection] = useState<string | null>(
     "create"

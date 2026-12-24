@@ -432,7 +432,7 @@ export default function CreatorCatalogPage() {
     }
 
     // Navigate to design canvas workflow with 4 steps
-    router.push(`/dashboard/creator/canvas?blueprintId=${printfulProduct.id}`);
+    router.push(`/dashboard/myshop/canvas?blueprintId=${printfulProduct.id}`);
   };
 
   const handleSelectSubcategoryFromSearch = async (category: Category, subcat: any) => {

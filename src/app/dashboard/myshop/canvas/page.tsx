@@ -388,7 +388,7 @@ function CanvasContent() {
       // Check if blueprintId is provided or derived from product
       if (effectiveBlueprintId && isHiddenBlueprint(effectiveBlueprintId)) {
         toast.error('This product is not available right now. Please select a different product.', { duration: 5000 });
-        router.replace('/dashboard/creator/catalog');
+        router.replace('/dashboard/myshop/catalog');
         return;
       }
 
@@ -714,7 +714,7 @@ function CanvasContent() {
             const message = errorData?.message || 'This product blueprint is no longer available in the catalog. Please select a different product.';
             
             toast.error(message, { duration: 5000 });
-            router.push('/dashboard/creator/catalog');
+            router.push('/dashboard/myshop/catalog');
             return;
           } else {
             toast.error('Failed to load product details. Please try again.');
@@ -1208,7 +1208,7 @@ function CanvasContent() {
         toast.success(`"${formDataToUse.name}" updated successfully!`, { duration: 4000 });
 
         setTimeout(() => {
-          router.push("/dashboard/creator/products");
+          router.push("/dashboard/myshop/products");
         }, 1200);
         return;
       } catch (err: any) {
@@ -1427,7 +1427,7 @@ function CanvasContent() {
         setTimeout(() => {
           setMockupUrls([]);
           setDesignFiles([]);
-          window.location.href = "/dashboard/creator/products";
+          window.location.href = "/dashboard/myshop/products";
         }, 2000);
       } else {
         toast.error(
@@ -1461,7 +1461,7 @@ function CanvasContent() {
             Please select a product from the catalog first.
           </p>
           <Link
-            href="/dashboard/creator/catalog"
+            href="/dashboard/myshop/catalog"
             className="inline-flex items-center px-8 py-4 text-white bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 rounded-2xl font-bold transition-all duration-300 hover:shadow-[0_10px_30px_rgba(255,133,27,0.3)]"
           >
             Browse Catalog

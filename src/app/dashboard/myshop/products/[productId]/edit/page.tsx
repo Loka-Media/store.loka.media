@@ -209,7 +209,7 @@ export default function EditProductPage({ params }: { params: Promise<{ productI
     params.then((resolvedParams) => {
       setProductId(resolvedParams.productId);
       if (resolvedParams.productId) {
-        router.replace(`/dashboard/creator/canvas?productId=${resolvedParams.productId}`);
+        router.replace(`/dashboard/myshop/canvas?productId=${resolvedParams.productId}`);
       }
     });
   }, [params, router]);
@@ -247,7 +247,7 @@ export default function EditProductPage({ params }: { params: Promise<{ productI
     } catch (error) {
       console.error('Failed to fetch product:', error);
       toast.error('Failed to load product');
-      router.push('/dashboard/creator/products');
+      router.push('/dashboard/myshop/products');
     } finally {
       setLoading(false);
     }
@@ -329,7 +329,7 @@ export default function EditProductPage({ params }: { params: Promise<{ productI
       await productAPI.updateProduct(productId, updateData);
 
       toast.success('Product updated successfully!');
-      router.push('/dashboard/creator/products');
+      router.push('/dashboard/myshop/products');
     } catch (error: any) {
       console.error('Failed to update product:', error);
       const errorMessage = error?.response?.data?.error || error?.response?.data?.details?.[0]?.msg || 'Failed to update product';
@@ -353,7 +353,7 @@ export default function EditProductPage({ params }: { params: Promise<{ productI
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white mb-4">Product not found</h1>
           <Link
-            href="/dashboard/creator/products"
+            href="/dashboard/myshop/products"
             className="text-accent hover:text-accent/80"
           >
             Return to products
@@ -371,7 +371,7 @@ export default function EditProductPage({ params }: { params: Promise<{ productI
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-4 sm:py-6 gap-4 sm:gap-6">
             <div className="flex items-center gap-3 sm:gap-6 min-w-0">
               <Link
-                href="/dashboard/creator/products"
+                href="/dashboard/myshop/products"
                 className="inline-flex items-center text-white/70 hover:text-white transition-colors flex-shrink-0"
               >
                 <ArrowLeft className="w-4 sm:w-5 h-4 sm:h-5 mr-1 sm:mr-2" />

@@ -60,8 +60,8 @@ export async function GET(request: NextRequest) {
       },
       body: new URLSearchParams({
         'account': stripeAccountId,
-        'refresh_url': `${baseUrl}/dashboard/creator/earnings`,
-        'return_url': `${baseUrl}/dashboard/creator/earnings?stripe_status=success&account_id=${stripeAccountId}`,
+        'refresh_url': `${baseUrl}/dashboard/myshop/earnings`,
+        'return_url': `${baseUrl}/dashboard/myshop/earnings?stripe_status=success&account_id=${stripeAccountId}`,
         'type': 'account_onboarding',
       }),
     });

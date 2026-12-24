@@ -65,11 +65,11 @@ export function useCreatorDashboard() {
       }
 
       // Clean URL
-      window.history.replaceState({}, "", "/dashboard/creator");
+      window.history.replaceState({}, "", "/dashboard/myshop");
     } else if (error) {
       toast.error(`Printful connection failed: ${error}`);
       // Clean URL
-      window.history.replaceState({}, "", "/dashboard/creator");
+      window.history.replaceState({}, "", "/dashboard/myshop");
     }
 
     checkPrintfulConnection();

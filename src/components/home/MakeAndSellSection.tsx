@@ -13,8 +13,8 @@ export function MakeAndSellSection() {
   const [isHovered, setIsHovered] = useState(false);
 
   const startNowHref = isAuthenticated
-    ? (user?.role === 'admin' ? "/dashboard/admin" : user?.role === 'creator' ? "/dashboard/creator/catalog" : "/dashboard")
-    : "/auth/login?redirect=/dashboard/creator/catalog";
+    ? (user?.role === 'admin' ? "/dashboard/admin" : user?.role === 'creator' ? "/dashboard/myshop/catalog" : "/dashboard")
+    : "/auth/login?redirect=/dashboard/myshop/catalog";
 
   return (
     <section className="relative py-[35px] px-4 sm:py-[35px] sm:px-6 md:py-24 lg:px-8 bg-black overflow-hidden border-y border-white/10">

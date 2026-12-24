@@ -33,7 +33,7 @@ export default function DashboardPage() {
     } else if (!loading && user) {
       // Redirect to role-specific dashboard if user is an approved creator or admin
       if (user.role === "creator" && user.creatorStatus === "approved") {
-        router.replace("/dashboard/creator");
+        router.replace("/dashboard/myshop");
       } else if (user.role === "admin") {
         router.replace("/dashboard/admin");
       }

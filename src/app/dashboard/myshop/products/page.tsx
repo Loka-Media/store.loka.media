@@ -469,7 +469,7 @@ export default function CreatorProductsPage() {
           <div className="flex items-center justify-between py-3 sm:py-6">
             <div className="flex items-center gap-4 w-full justify-between">
               <Link
-                href="/dashboard/creator"
+                href="/dashboard/myshop"
                 className="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 text-white/70 hover:text-white transition-colors rounded-lg hover:bg-white/5 -ml-2 sm:ml-0"
               >
                 <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-1.5 sm:mr-2" />
@@ -489,7 +489,7 @@ export default function CreatorProductsPage() {
               </p>
             </div>
             <Link
-              href="/dashboard/creator/catalog"
+              href="/dashboard/myshop/catalog"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 bg-primary hover:bg-primary-hover text-black font-bold rounded-xl shadow-lg shadow-primary/20 transition-all text-sm w-full sm:w-fit"
             >
               <Plus className="w-4 h-4" />
@@ -716,7 +716,7 @@ export default function CreatorProductsPage() {
                   ? "No drafts matched your search query."
                   : "When you customize a product in Canvas and click 'Save Draft', your designs are saved here so you can resume editing anytime."}
               </p>
-              <Button href="/dashboard/creator/catalog" variant="primary">
+              <Button href="/dashboard/myshop/catalog" variant="primary">
                 <Plus className="w-5 h-5 sm:w-6 sm:h-6 mr-2 inline" />
                 Design New Product
               </Button>
@@ -799,7 +799,7 @@ export default function CreatorProductsPage() {
                 Clear Search & Show All Products
               </button>
             ) : !filters.search && !filters.category && !filters.status ? (
-              <Button href="/dashboard/creator/catalog" variant="primary">
+              <Button href="/dashboard/myshop/catalog" variant="primary">
                 <Plus className="w-5 h-5 sm:w-6 sm:h-6 mr-2 inline" />
                 Create Your First Product
               </Button>
@@ -958,7 +958,7 @@ function ProductGridCard({
               {product.is_active ? <EyeOff className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
             </button>
             <Link
-              href={`/dashboard/creator/canvas?productId=${product.id}`}
+              href={`/dashboard/myshop/canvas?productId=${product.id}`}
               className="p-1.5 sm:p-2 bg-black/60 sm:bg-white/10 border border-white/20 text-white hover:bg-white/20 rounded-lg transition-all backdrop-blur-sm"
               title="Edit product"
               onClick={handleEdit}
@@ -1133,7 +1133,7 @@ function ProductListRow({
             {product.is_active ? <EyeOff className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           </button>
           <Link
-            href={`/dashboard/creator/canvas?productId=${product.id}`}
+            href={`/dashboard/myshop/canvas?productId=${product.id}`}
             className="p-1.5 sm:p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all"
             title="Edit"
             onClick={handleEdit}
@@ -1167,7 +1167,7 @@ function DraftGridCard({
       e.preventDefault();
       e.stopPropagation();
     }
-    router.push(`/dashboard/creator/canvas?blueprintId=${draft.blueprintId}`);
+    router.push(`/dashboard/myshop/canvas?blueprintId=${draft.blueprintId}`);
   };
 
   const artworksCount = Array.isArray(draft.designFiles)
@@ -1274,7 +1274,7 @@ function DraftListRow({
   const router = useRouter();
 
   const handleResume = () => {
-    router.push(`/dashboard/creator/canvas?blueprintId=${draft.blueprintId}`);
+    router.push(`/dashboard/myshop/canvas?blueprintId=${draft.blueprintId}`);
   };
 
   const artworksCount = Array.isArray(draft.designFiles)

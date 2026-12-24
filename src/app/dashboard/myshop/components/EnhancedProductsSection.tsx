@@ -34,7 +34,7 @@ export function EnhancedProductsSection({ products, loading, onDelete }: Product
 
         {products.length > 0 && (
           <Link
-            href="/dashboard/creator/products"
+            href="/dashboard/myshop/products"
             className="w-full sm:w-auto inline-flex items-center justify-center
                  px-5 sm:px-8
                  py-3 sm:py-4
@@ -67,7 +67,7 @@ export function EnhancedProductsSection({ products, loading, onDelete }: Product
             Get started by creating your first product and bring your ideas to life!
           </p>
           <Link
-            href="/dashboard/creator/catalog"
+            href="/dashboard/myshop/catalog"
             className="inline-flex items-center px-6 sm:px-8 py-3 sm:py-4 bg-primary hover:bg-primary-hover text-black rounded-lg font-bold hover:shadow-[0_10px_30px_rgba(var(--primary-rgb),0.3)] transition-all text-sm sm:text-base"
           >
             <Plus className="w-5 h-5 sm:w-6 sm:h-6 mr-2" />
@@ -85,7 +85,7 @@ export function EnhancedProductsSection({ products, loading, onDelete }: Product
           {!loading && products.length > 8 && (
             <div className="mt-10 text-center">
               <Link
-                href="/dashboard/creator/products"
+                href="/dashboard/myshop/products"
                 className="inline-flex items-center px-6 sm:px-8 py-3 sm:py-4 bg-white/10 border border-white/20 text-white font-bold rounded-lg hover:bg-white/20 transition-all text-sm sm:text-base"
               >
                 View All {products.length} Products

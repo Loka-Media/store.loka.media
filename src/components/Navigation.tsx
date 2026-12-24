@@ -203,7 +203,7 @@ export default function Navigation() {
                       {user?.role !== "admin" && (
                         user?.role === "creator" && user?.creatorStatus === "approved" ? (
                           <Link
-                            href="/dashboard/creator"
+                            href="/dashboard/myshop"
                             className="text-white px-0 py-2 text-sm font-medium hover:opacity-80 transition-opacity flex items-center gap-1.5"
                             style={{ color: "var(--nav-text)" }}
                           >
@@ -212,7 +212,7 @@ export default function Navigation() {
                           </Link>
                         ) : user?.creatorStatus === "pending" ? (
                           <Link
-                            href="/dashboard/creator"
+                            href="/dashboard/myshop"
                             className="text-white px-0 py-2 text-sm font-medium hover:opacity-80 transition-opacity flex items-center gap-1.5"
                             style={{ color: "var(--nav-text)" }}
                             title="My Shop (Pending Approval — Draft Mode)"
@@ -425,7 +425,7 @@ export default function Navigation() {
                                 </div>
 
                                 <Link
-                                  href="/dashboard/creator/catalog"
+                                  href="/dashboard/myshop/catalog"
                                   onClick={() => setIsProfileHovered(false)}
                                   className="w-full flex items-center justify-between px-3 py-2 bg-primary hover:bg-primary-hover rounded-lg text-black font-bold text-xs transition-colors shadow-sm"
                                 >
@@ -687,7 +687,7 @@ export default function Navigation() {
                   {user?.role !== "admin" && (user?.role === "creator" && user?.creatorStatus === "approved") ? (
                     <>
                       <Link
-                        href="/dashboard/creator"
+                        href="/dashboard/myshop"
                         className="text-white font-medium flex items-center justify-between px-4 py-2 rounded-lg hover:opacity-80 transition-opacity bg-green-500/10 border border-green-500/20"
                         style={{ color: "var(--nav-text)" }}
                         onClick={() => setIsMenuOpen(false)}
@@ -699,7 +699,7 @@ export default function Navigation() {
                       </Link>
 
                       <Link
-                        href="/dashboard/creator/catalog"
+                        href="/dashboard/myshop/catalog"
                         className="text-white font-medium flex items-center justify-between px-4 py-2 rounded-lg hover:opacity-80 transition-opacity bg-primary/10 border border-primary/30 text-primary"
                         onClick={() => setIsMenuOpen(false)}
                       >

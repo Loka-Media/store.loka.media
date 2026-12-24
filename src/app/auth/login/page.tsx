@@ -33,7 +33,7 @@ function LoginPageContent() {
       if (targetUrl) {
         router.replace(targetUrl);
       } else if (user.role === 'creator') {
-        router.replace('/dashboard/creator');
+        router.replace('/dashboard/myshop');
       } else {
         router.replace('/products');
       }
@@ -53,7 +53,7 @@ function LoginPageContent() {
     try {
       const success = await login(data.email, data.password);
       if (success) {
-        const targetUrl = searchParams.get("redirect") || searchParams.get("returnUrl") || (user?.role === 'creator' ? '/dashboard/creator' : '/products');
+        const targetUrl = searchParams.get("redirect") || searchParams.get("returnUrl") || (user?.role === 'creator' ? '/dashboard/myshop' : '/products');
         router.replace(targetUrl);
       }
     } catch (error: unknown) {

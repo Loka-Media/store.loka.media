@@ -104,7 +104,7 @@ export default function TrendingProductsSlider({
 
   const handleCardClick = (prod: any) => {
     if (prod?.id) {
-      router.push(`/dashboard/creator/canvas?blueprintId=${prod.id}`);
+      router.push(`/dashboard/myshop/canvas?blueprintId=${prod.id}`);
     } else if (onCreateProduct) {
       onCreateProduct(prod);
     }

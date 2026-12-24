@@ -144,14 +144,14 @@ export function EnhancedDashboardHeader({
             Get Full-Service Support
           </a>
           <Link
-            href="/dashboard/creator/orders"
+            href="/dashboard/myshop/orders"
             className="inline-flex items-center px-4 sm:px-5 py-2.5 bg-orange-500 hover:bg-orange-600 rounded-lg font-bold text-black transition-all duration-300 text-sm shadow-lg shadow-orange-500/20"
           >
             <Package className="w-4 h-4 mr-2" />
             Orders
           </Link>
           <Link
-            href="/dashboard/creator/products"
+            href="/dashboard/myshop/products"
             className="inline-flex items-center px-4 sm:px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg font-bold text-white hover:bg-white/20 transition-all duration-300 text-sm"
           >
             <Package className="w-4 h-4 mr-2" />
