@@ -347,7 +347,7 @@ export default function Navigation() {
                           ? "opacity-100 pointer-events-auto translate-y-0"
                           : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
                           }`}>
-                          <div className="relative bg-[#1a1a1a]/95 backdrop-blur-md text-white text-xs rounded-xl border border-white/10 shadow-2xl p-3.5 space-y-2.5 before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3">
+                          <div className="relative bg-[#121212] text-white text-xs rounded-xl border border-white/15 shadow-2xl p-3.5 space-y-2.5 before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3">
                             {/* Top User Info with Avatar & Edit Profile */}
                             <div className="flex items-center gap-3">
                               <Link
