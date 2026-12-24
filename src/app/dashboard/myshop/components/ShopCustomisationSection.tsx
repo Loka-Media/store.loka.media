@@ -32,15 +32,20 @@ export function ShopCustomisationSection() {
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  const activeSlug =
+    (typeof window !== 'undefined' ? localStorage.getItem('active_shop_slug') : null) ||
+    user?.username ||
+    '';
+
   useEffect(() => {
-    if (!user?.id) {
+    if (!activeSlug) {
       setLoading(false);
       return;
     }
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch(`/api/creator/shop-customisation?creatorId=${user.id}`);
+        const res = await fetch(`/api/creator/shop-customisation?username=${encodeURIComponent(activeSlug)}`);
         const json = await res.json();
         if (!cancelled && json?.success && json.data) {
           setBio(json.data.bio || '');
@@ -61,7 +66,7 @@ export function ShopCustomisationSection() {
     return () => {
       cancelled = true;
     };
-  }, [user?.id]);
+  }, [activeSlug]);
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -126,7 +131,7 @@ export function ShopCustomisationSection() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           creatorId: user.id,
-          username: user.username,
+          username: activeSlug || user.username,
           bio: bio.trim(),
           accentColor: selectedColors.join(','),
           bannerUrl,
@@ -346,7 +351,7 @@ export function ShopCustomisationSection() {
               <div className="min-w-0">
                 <div className="text-sm font-bold text-white truncate">{user?.name || user?.username}</div>
                 <div className="text-xs font-semibold" style={{ color: accentColor }}>
-                  @{user?.username}
+                  @{activeSlug || user?.username}
                 </div>
                 <p className="text-xs text-gray-400 truncate mt-0.5">
                   {bio.trim() || 'Exclusive drops and curated essentials.'}

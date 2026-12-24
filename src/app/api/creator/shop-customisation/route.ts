@@ -15,6 +15,7 @@ async function ensureTable() {
     )
   `);
   await pool.query(`ALTER TABLE shop_customisations ADD COLUMN IF NOT EXISTS mobile_banner_url TEXT DEFAULT ''`);
+  await pool.query(`CREATE UNIQUE INDEX IF NOT EXISTS shop_customisations_username_uidx ON shop_customisations (LOWER(username))`);
 }
 
 export async function GET(request: NextRequest) {
@@ -62,20 +63,25 @@ export async function POST(request: NextRequest) {
     await ensureTable();
     const pool = getDbPool();
 
-    const result = await pool.query(
-      `INSERT INTO shop_customisations (creator_id, username, bio, accent_color, banner_url, mobile_banner_url, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, NOW())
-       ON CONFLICT (creator_id)
-       DO UPDATE SET
-         username = EXCLUDED.username,
-         bio = EXCLUDED.bio,
-         accent_color = EXCLUDED.accent_color,
-         banner_url = EXCLUDED.banner_url,
-         mobile_banner_url = EXCLUDED.mobile_banner_url,
-         updated_at = NOW()
-       RETURNING creator_id, username, bio, accent_color, banner_url, mobile_banner_url, updated_at`,
-      [parseInt(String(creatorId), 10), String(username), String(bio), String(accentColor), String(bannerUrl), String(mobileBannerUrl)]
+    const existing = await pool.query(
+      `SELECT creator_id FROM shop_customisations WHERE LOWER(username) = LOWER($1) LIMIT 1`,
+      [String(username)]
     );
+
+    const result = existing.rows.length > 0
+      ? await pool.query(
+          `UPDATE shop_customisations
+           SET bio = $1, accent_color = $2, banner_url = $3, mobile_banner_url = $4, updated_at = NOW()
+           WHERE LOWER(username) = LOWER($5)
+           RETURNING creator_id, username, bio, accent_color, banner_url, mobile_banner_url, updated_at`,
+          [String(bio), String(accentColor), String(bannerUrl), String(mobileBannerUrl), String(username)]
+        )
+      : await pool.query(
+          `INSERT INTO shop_customisations (creator_id, username, bio, accent_color, banner_url, mobile_banner_url, updated_at)
+           VALUES ($1, $2, $3, $4, $5, $6, NOW())
+           RETURNING creator_id, username, bio, accent_color, banner_url, mobile_banner_url, updated_at`,
+          [parseInt(String(creatorId), 10), String(username), String(bio), String(accentColor), String(bannerUrl), String(mobileBannerUrl)]
+        );
 
     return NextResponse.json({
       success: true,
