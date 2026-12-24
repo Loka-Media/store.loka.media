@@ -268,7 +268,7 @@ export default function EnhancedProductCard({ product, onDelete }: { product: Cr
                     return;
                   }
                   await cartAPI.addToCart(Number(variantId), 1);
-                  router.push('/cart');
+                  window.location.href = '/cart';
                 } catch {
                   router.push(`/products/${createProductSlug(product.name, product.id)}`);
                 } finally {
