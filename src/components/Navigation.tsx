@@ -129,7 +129,7 @@ export default function Navigation() {
     try {
       await navigator.clipboard.writeText(publicStoreUrl);
       setCopiedStoreLink(true);
-      toast.success("Store link copied to clipboard!");
+      toast.success("Shop link copied to clipboard!");
       setTimeout(() => setCopiedStoreLink(false), 2000);
     } catch (err) {
       toast.error("Failed to copy link");
@@ -378,7 +378,7 @@ export default function Navigation() {
                                       <span>Profile Photo Not Set</span>
                                       <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping" />
                                     </div>
-                                    <div className="text-[10px] text-gray-300">Upload a photo for your store profile</div>
+                                    <div className="text-[10px] text-gray-300">Upload a photo for your shop profile</div>
                                   </div>
                                 </div>
                                 <span className="text-[10px] bg-orange-500 text-black font-extrabold px-2 py-1 rounded-md group-hover/photo:bg-orange-400 transition-colors flex-shrink-0">
@@ -437,7 +437,7 @@ export default function Navigation() {
                                 {creatorSlug && (
                                   <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-2">
                                     <div className="flex items-center justify-between text-[11px] font-semibold text-gray-300">
-                                      <span>My Store Link</span>
+                                      <span>My Shop Link</span>
                                       <Link
                                         href={`/${creatorSlug}`}
                                         className="text-orange-400 hover:text-orange-300 flex items-center gap-1 transition-colors"
@@ -453,7 +453,7 @@ export default function Navigation() {
                                         type="button"
                                         onClick={handleCopyStoreLink}
                                         className="p-1 rounded hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer flex-shrink-0"
-                                        title="Copy Store Link"
+                                        title="Copy Shop Link"
                                       >
                                         {copiedStoreLink ? (
                                           <Check className="w-3.5 h-3.5 text-green-400" />
@@ -465,7 +465,7 @@ export default function Navigation() {
                                         type="button"
                                         onClick={handleShareStoreLink}
                                         className="p-1 rounded hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer flex-shrink-0"
-                                        title="Share Store Link"
+                                        title="Share Shop Link"
                                       >
                                         <Share2 className="w-3.5 h-3.5" />
                                       </button>
@@ -710,7 +710,7 @@ export default function Navigation() {
                       {creatorSlug && (
                         <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
                           <div className="flex items-center justify-between text-xs font-semibold text-gray-300">
-                            <span>My Store Link</span>
+                            <span>My Shop Link</span>
                             <Link
                               href={`/${creatorSlug}`}
                               className="text-orange-400 hover:text-orange-300 flex items-center gap-1 transition-colors text-xs"
@@ -727,7 +727,7 @@ export default function Navigation() {
                               type="button"
                               onClick={handleCopyStoreLink}
                               className="p-1 rounded hover:bg-white/10 text-gray-300 hover:text-white transition-colors cursor-pointer flex-shrink-0"
-                              title="Copy Store Link"
+                              title="Copy Shop Link"
                             >
                               {copiedStoreLink ? (
                                 <Check className="w-4 h-4 text-green-400" />
@@ -739,7 +739,7 @@ export default function Navigation() {
                               type="button"
                               onClick={handleShareStoreLink}
                               className="p-1 rounded hover:bg-white/10 text-gray-300 hover:text-white transition-colors cursor-pointer flex-shrink-0"
-                              title="Share Store Link"
+                              title="Share Shop Link"
                             >
                               <Share2 className="w-4 h-4" />
                             </button>
@@ -763,7 +763,7 @@ export default function Navigation() {
                                 <span>Profile Photo Not Set</span>
                                 <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping" />
                               </div>
-                              <div className="text-[11px] text-gray-300">Upload photo for your store</div>
+                              <div className="text-[11px] text-gray-300">Upload photo for your shop</div>
                             </div>
                           </div>
                           <span className="text-xs bg-orange-500 text-black font-extrabold px-2.5 py-1 rounded-md">

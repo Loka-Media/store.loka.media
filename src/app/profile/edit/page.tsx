@@ -23,28 +23,6 @@ export default function EditProfilePage() {
 
   const [tempAvatarUrl, setTempAvatarUrl] = useState<string | null>(null);
   const [base64Image, setBase64Image] = useState<string | null>(null);
-  const [shopBio, setShopBio] = useState('');
-  const [shopColor, setShopColor] = useState('#e5c158');
-  const [bannerUrl, setBannerUrl] = useState<string | null>(null);
-
-  const handleBannerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const validTypes = ['image/png', 'image/jpeg', 'image/webp'];
-    if (!validTypes.includes(file.type)) {
-      toast.error('Please upload a valid banner image (PNG, JPG, or WEBP)');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error('Banner image size should be less than 5MB');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setBannerUrl(reader.result as string);
-    };
-    reader.readAsDataURL(file);
-  };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -180,18 +158,6 @@ export default function EditProfilePage() {
           localStorage.removeItem(`creatorUrl_${user.email}`);
           localStorage.removeItem('creatorUrl');
         }
-        try {
-          localStorage.setItem(
-            `shop_customisation_${user.username}`,
-            JSON.stringify({
-              bio: shopBio.trim(),
-              color: shopColor,
-              bannerUrl: bannerUrl || '',
-            })
-          );
-        } catch {
-          // Ignore storage quota errors
-        }
       }
 
       toast.success('Profile updated successfully!');
@@ -287,82 +253,6 @@ export default function EditProfilePage() {
         {/* Edit Form */}
         <form onSubmit={handleSubmit} className="gradient-border-white-top p-6 sm:p-8 mb-8">
           <div className="space-y-6">
-            {/* Shop Customisation: Banner, Accent Color & Bio */}
-            <div className="pt-4 border-t border-white/10 space-y-5">
-              <h3 className="text-base font-bold text-white">Shop Customisation</h3>
-
-              {/* Store Banner */}
-              <div>
-                <label className="block text-sm font-semibold text-white/90 mb-2">
-                  Shop Banner Image
-                </label>
-                {bannerUrl && (
-                  <div className="relative w-full h-32 rounded-xl overflow-hidden border border-white/20 mb-3">
-                    <img src={bannerUrl} alt="Shop Banner Preview" className="w-full h-full object-cover" />
-                    <button
-                      type="button"
-                      onClick={() => setBannerUrl(null)}
-                      className="absolute top-2 right-2 bg-black/75 text-white text-xs px-2.5 py-1 rounded-md hover:bg-black"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                )}
-                <label className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/15 border border-white/20 rounded-lg text-xs sm:text-sm text-white cursor-pointer transition-colors">
-                  <span>{bannerUrl ? 'Change Banner' : 'Upload Banner'}</span>
-                  <input
-                    type="file"
-                    accept="image/png, image/jpeg, image/webp"
-                    onChange={handleBannerChange}
-                    className="hidden"
-                  />
-                </label>
-              </div>
-
-              {/* Accent Color */}
-              <div>
-                <label className="block text-sm font-semibold text-white/90 mb-2">
-                  Shop Accent Color
-                </label>
-                <div className="flex items-center gap-3 flex-wrap">
-                  {['#e5c158', '#f97316', '#10b981', '#8b5cf6', '#f43f5e', '#3b82f6'].map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setShopColor(preset)}
-                      className={`w-8 h-8 rounded-full border-2 transition-transform ${
-                        shopColor === preset ? 'border-white scale-110' : 'border-white/20'
-                      }`}
-                      style={{ backgroundColor: preset }}
-                      aria-label={`Select color ${preset}`}
-                    />
-                  ))}
-                  <input
-                    type="color"
-                    value={shopColor}
-                    onChange={(e) => setShopColor(e.target.value)}
-                    className="w-9 h-9 rounded-lg bg-transparent border border-white/20 cursor-pointer"
-                  />
-                </div>
-              </div>
-
-              {/* Shop Bio */}
-              <div>
-                <label htmlFor="shopBio" className="block text-sm font-semibold text-white/90 mb-2">
-                  Shop Bio
-                </label>
-                <textarea
-                  id="shopBio"
-                  rows={3}
-                  maxLength={240}
-                  value={shopBio}
-                  onChange={(e) => setShopBio(e.target.value)}
-                  placeholder="Tell visitors about your shop, art, or brand..."
-                  className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-orange-400"
-                />
-              </div>
-            </div>
-
             {/* Username Field */}
             <div>
               <label htmlFor="username" className="flex items-center text-base font-bold text-white mb-3">

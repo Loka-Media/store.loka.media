@@ -67,6 +67,29 @@ function CreatorShopContent() {
     };
   }, [categories, checkScrollability]);
 
+  const [shopCustomisation, setShopCustomisation] = useState<{
+    bio?: string;
+    accent_color?: string;
+    banner_url?: string;
+    mobile_banner_url?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!creator?.username) return;
+    let cancelled = false;
+    fetch(`/api/creator/shop-customisation?username=${encodeURIComponent(creator.username)}`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (!cancelled && json?.success && json.data) {
+          setShopCustomisation(json.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [creator?.username]);
+
   const [filters, setFilters] = useState(() => ({
     category: searchParams.get("category") || "",
     search: "",
@@ -624,46 +647,104 @@ function CreatorShopContent() {
       `}</style>
 
       {creator && (() => {
-        let customBio = '';
-        let customBanner = '';
-        let customColor = '';
-        if (typeof window !== 'undefined') {
-          try {
-            const raw = localStorage.getItem(`shop_customisation_${creator.username}`);
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              customBio = parsed.bio || '';
-              customBanner = parsed.bannerUrl || '';
-              customColor = parsed.color || '';
-            }
-          } catch {
-            // Ignore
-          }
-        }
+        const customBio = shopCustomisation?.bio || '';
+        const customBanner = shopCustomisation?.banner_url || '';
+        const customMobileBanner = shopCustomisation?.mobile_banner_url || customBanner;
+        const parsedColors = (shopCustomisation?.accent_color || '#e5c158')
+          .split(',')
+          .map((c) => c.trim())
+          .filter(Boolean);
+        const customColor = parsedColors[0] || '#e5c158';
+        const secondaryColor = parsedColors[1] || customColor;
+        const tertiaryColor = parsedColors[2] || secondaryColor;
         return (
-          <>
-            {customBanner && (
+          <div
+            className="w-full"
+            style={{
+              background: `linear-gradient(180deg, ${customColor}24 0%, ${secondaryColor}12 45%, transparent 100%)`,
+            }}
+          >
+            <div className="max-w-7xl mx-auto px-4 pt-6 pb-4">
+              {/* YouTube-style Rounded Banner (Desktop & Mobile) */}
+              {(customBanner || customMobileBanner) && (
+                <div
+                  className="w-full h-40 sm:h-56 md:h-64 rounded-2xl overflow-hidden border-2 mb-6 shadow-xl"
+                  style={{ borderColor: customColor }}
+                >
+                  {customBanner && (
+                    <img
+                      src={customBanner}
+                      alt={`${creator.name} Shop Banner`}
+                      className="hidden sm:block w-full h-full object-cover"
+                    />
+                  )}
+                  {customMobileBanner && (
+                    <img
+                      src={customMobileBanner}
+                      alt={`${creator.name} Mobile Shop Banner`}
+                      className="block sm:hidden w-full h-full object-cover"
+                    />
+                  )}
+                </div>
+              )}
+
+              {/* YouTube-style Channel Header Row */}
               <div
-                className="w-full h-40 sm:h-56 overflow-hidden border-b-2"
-                style={{ borderColor: customColor || '#e5c158' }}
+                className="rounded-2xl border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 backdrop-blur-md"
+                style={{
+                  borderColor: `${customColor}66`,
+                  background: `linear-gradient(135deg, ${customColor}26 0%, ${secondaryColor}18 55%, ${tertiaryColor}14 100%)`,
+                }}
               >
-                <img
-                  src={customBanner}
-                  alt={`${creator.name} Shop Banner`}
-                  className="w-full h-full object-cover"
-                />
+                <div className="flex items-start sm:items-center gap-4 sm:gap-5 min-w-0">
+                  <div
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-[3px] flex-shrink-0 bg-neutral-900 flex items-center justify-center shadow-lg"
+                    style={{ borderColor: customColor }}
+                  >
+                    {creator.profileImg || creator.profile_img ? (
+                      <img
+                        src={creator.profileImg || creator.profile_img || ''}
+                        alt={creator.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-2xl font-bold text-white">
+                        {(creator.name || creator.username || 'L').charAt(0).toUpperCase()}
+                      </span>
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight truncate">
+                      {creator.name}
+                    </h1>
+                    <p className="text-sm font-bold mt-0.5" style={{ color: customColor }}>
+                      @{creator.username}
+                    </p>
+                    <p className="text-xs sm:text-sm text-gray-200 mt-2 max-w-2xl line-clamp-2">
+                      {customBio || 'Exclusive drops and curated essentials.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 flex-shrink-0">
+                  <div
+                    className="px-3.5 py-2 rounded-xl border text-center"
+                    style={{ borderColor: `${customColor}55`, backgroundColor: `${customColor}1a` }}
+                  >
+                    <div className="text-base font-bold" style={{ color: customColor }}>{products.length}</div>
+                    <div className="text-[10px] uppercase tracking-wider text-gray-300">Products</div>
+                  </div>
+                  <div
+                    className="px-3.5 py-2 rounded-xl border text-center"
+                    style={{ borderColor: `${secondaryColor}55`, backgroundColor: `${secondaryColor}1a` }}
+                  >
+                    <div className="text-base font-bold" style={{ color: secondaryColor }}>{displayCategories.length}</div>
+                    <div className="text-[10px] uppercase tracking-wider text-gray-300">Categories</div>
+                  </div>
+                </div>
               </div>
-            )}
-            <CreatorHero
-              creatorName={creator.name}
-              creatorUsername={creator.username}
-              avatarUrl={creator.profileImg || creator.profile_img || undefined}
-              isVerified={false}
-              tagline={customBio || "Exclusive drops and curated essentials."}
-              productCount={products.length}
-              categoryCount={displayCategories.length}
-            />
-          </>
+            </div>
+          </div>
         );
       })()}
 

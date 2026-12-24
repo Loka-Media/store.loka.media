@@ -35,7 +35,7 @@ export function EnhancedDashboardHeader({
     try {
       await navigator.clipboard.writeText(publicStoreUrl);
       setCopied(true);
-      toast.success('Store link copied to clipboard!');
+      toast.success('Shop link copied to clipboard!');
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       toast.error('Failed to copy link');
@@ -67,7 +67,7 @@ export function EnhancedDashboardHeader({
           <div className="mb-3">
             <GradientTitle text="My Shop Dashboard" size="sm" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl" />
             <p className="mt-2 text-sm sm:text-base text-gray-400 font-medium">
-              Manage your products, integrations, and store performance
+              Manage your products, integrations, and shop performance
             </p>
           </div>
 
@@ -76,7 +76,7 @@ export function EnhancedDashboardHeader({
             <div className="inline-flex flex-wrap items-center gap-2 mt-2 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2">
               <span className="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
                 <Store className="w-3.5 h-3.5 text-orange-400" />
-                Store Link:
+                Shop Link:
               </span>
               <span className="text-xs font-mono text-white select-all max-w-[280px] sm:max-w-md truncate" title={publicStoreUrl}>
                 {publicStoreUrl}
@@ -86,7 +86,7 @@ export function EnhancedDashboardHeader({
                   type="button"
                   onClick={handleCopy}
                   className="px-2 py-1 bg-white/10 hover:bg-white/20 text-xs text-white rounded-md flex items-center gap-1 transition-colors cursor-pointer"
-                  title="Copy Store Link"
+                  title="Copy Shop Link"
                 >
                   {copied ? (
                     <>
@@ -104,7 +104,7 @@ export function EnhancedDashboardHeader({
                   type="button"
                   onClick={handleShare}
                   className="px-2 py-1 bg-white/10 hover:bg-white/20 text-xs text-white rounded-md flex items-center gap-1 transition-colors cursor-pointer"
-                  title="Share Store Link"
+                  title="Share Shop Link"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>Share</span>
@@ -131,7 +131,7 @@ export function EnhancedDashboardHeader({
               className="inline-flex items-center px-4 sm:px-5 py-2.5 bg-neutral-900 border border-white/20 hover:border-orange-500/50 hover:bg-neutral-800 rounded-lg font-bold text-white transition-all duration-300 text-sm shadow-md cursor-pointer"
             >
               <Share2 className="w-4 h-4 mr-2 text-orange-400" />
-              Share Store
+              Share Shop
             </button>
           )}
 

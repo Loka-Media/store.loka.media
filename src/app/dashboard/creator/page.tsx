@@ -5,6 +5,7 @@ import { EnhancedDashboardHeader } from "./components/EnhancedDashboardHeader";
 import { EnhancedStatsCards } from "./components/EnhancedStatsCards";
 import { EnhancedQuickActions } from "./components/EnhancedQuickActions";
 import { EnhancedAnalyticsSection } from "./components/EnhancedAnalyticsSection";
+import { ShopCustomisationSection } from "./components/ShopCustomisationSection";
 import { EnhancedProductsSection } from "./components/EnhancedProductsSection";
 import Navigation from "@/components/Navigation";
 import CreatorProtectedRoute from "@/components/CreatorProtectedRoute";
@@ -39,6 +40,7 @@ export default function CreatorDashboard() {
             <EnhancedStatsCards stats={stats} />
             <EnhancedQuickActions />
             <EnhancedAnalyticsSection selectedCreatorId={selectedCreatorId} stats={stats} />
+            <ShopCustomisationSection />
             <EnhancedProductsSection products={products} loading={loading} onDelete={deleteProduct} />
           </div>
         </div>
