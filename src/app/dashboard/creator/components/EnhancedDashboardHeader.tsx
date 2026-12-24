@@ -135,12 +135,14 @@ export function EnhancedDashboardHeader({
             </button>
           )}
 
-          <Link
-            href="/contact"
+          <a
+            href="https://loka.media/full-service"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center px-4 sm:px-5 py-2.5 bg-primary/15 hover:bg-primary/25 border border-primary/40 rounded-lg font-bold text-primary transition-all duration-300 text-sm shadow-md"
           >
             Get Full-Service Support
-          </Link>
+          </a>
           <Link
             href="/dashboard/creator/orders"
             className="inline-flex items-center px-4 sm:px-5 py-2.5 bg-orange-500 hover:bg-orange-600 rounded-lg font-bold text-black transition-all duration-300 text-sm shadow-lg shadow-orange-500/20"
