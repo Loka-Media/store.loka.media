@@ -271,30 +271,30 @@ export default function CreatorsPage() {
         {/* Showcase Banner & Intro Header */}
         <div className="text-center mb-16 flex flex-col items-center animate-in fade-in slide-in-from-bottom-4 duration-1000">
           
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-[10px] sm:text-xs text-orange-400 font-semibold mb-6 tracking-widest uppercase shadow-lg">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
-            Loka Media Spotlight
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-[10px] sm:text-xs text-primary font-semibold mb-6 tracking-widest uppercase shadow-lg">
+            <span className="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+            Loka Makers Directory
           </div>
 
           <GradientTitle
-            text="Discover Creators"
+            text="Makers"
             size="lg"
-            className="mb-6 text-4xl sm:text-6xl md:text-7xl font-black tracking-tight"
+            className="mb-6 text-4xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase"
           />
           <p className="text-gray-400 text-base sm:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
-            Explore our talented community of creators and find unique products crafted just for you.
+            Explore artists, creators, micro-businesses, and brands crafting unique custom merch on Loka.
           </p>
         </div>
 
-        {/* Theme-aligned Search Input */}
-        <div className="max-w-xl mx-auto mb-20 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150">
-          <div className="relative flex items-center bg-white/10 rounded-full border border-white/20 hover:border-orange-500/50 focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-500/20 transition-all duration-300 shadow-xl overflow-hidden px-5 group">
-            <svg className="w-5 h-5 text-gray-400 group-focus-within:text-orange-500 transition-colors duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        {/* Theme-aligned Search Input & Directory Count */}
+        <div className="max-w-xl mx-auto mb-16 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150">
+          <div className="relative flex items-center bg-white/10 rounded-full border border-white/20 hover:border-primary/50 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-300 shadow-xl overflow-hidden px-5 group">
+            <svg className="w-5 h-5 text-gray-400 group-focus-within:text-primary transition-colors duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             <input
               type="text"
-              placeholder="Search creators by name or username..."
+              placeholder="Search makers by name or handle..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-3 pr-2 py-4 focus:ring-0 focus:outline-none bg-transparent text-white placeholder-gray-500 text-base"
@@ -305,14 +305,14 @@ export default function CreatorsPage() {
         {/* Dynamic Grid Results */}
         {loading ? (
           <div className="flex justify-center mt-20">
-            <CreativeLoader variant="product" message="Loading creators..." />
+            <CreativeLoader variant="product" message="Loading makers..." />
           </div>
         ) : filteredCreators.length === 0 ? (
           <div className="text-center mt-20 p-12 sm:p-16 rounded-[2.5rem] bg-neutral-950/40 border border-white/5 backdrop-blur-xl max-w-2xl mx-auto relative overflow-hidden">
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] opacity-20"></div>
             <User className="w-16 h-16 mx-auto text-gray-600 mb-6 relative z-10" />
             <h3 className="text-2xl font-bold text-white mb-3 relative z-10">
-              {searchQuery ? "No creators match your search" : "No creators found"}
+              {searchQuery ? "No makers match your search" : "No makers found"}
             </h3>
             <p className="text-gray-400 relative z-10 font-medium">
               {searchQuery ? "Try searching with a different name or username." : "Be the first to join and start selling!"}

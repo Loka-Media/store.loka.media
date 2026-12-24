@@ -194,7 +194,7 @@ export default function Navigation() {
                     className="text-white px-0 py-2 text-sm font-medium hover:opacity-80 transition-opacity"
                     style={{ color: "var(--nav-text)" }}
                   >
-                    Creators
+                    Makers
                   </Link>
                   */}
 
@@ -678,7 +678,7 @@ export default function Navigation() {
                 style={{ color: "var(--nav-text)" }}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Creators
+                Makers
               </Link>
               */}
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -17,6 +17,12 @@ export default function Home() {
   const { isAuthenticated, user } = useAuth();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isAuthenticated && user && user.role === "creator" && user.username) {
+      router.replace("/dashboard/creator");
+    }
+  }, [isAuthenticated, user, router]);
 
   const [storeName, setStoreName] = useState("");
   const [checking, setChecking] = useState(false);
