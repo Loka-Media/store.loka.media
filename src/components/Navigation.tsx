@@ -117,7 +117,25 @@ export default function Navigation() {
   };
 
   const creatorSlug = user?.username || (user?.name ? user.name.toLowerCase().replace(/\s+/g, '') : '');
-  const publicStoreUrl = creatorSlug ? `https://lokacustoms.shop/${creatorSlug}` : '';
+  const [extraStores, setExtraStores] = useState<Array<{ id: number; shop_slug: string; shop_name: string }>>([]);
+  const [activeShopSlug, setActiveShopSlug] = useState<string>('');
+
+  useEffect(() => {
+    if (!user?.id) return;
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('active_shop_slug') : null;
+    setActiveShopSlug(saved || creatorSlug);
+    fetch(`/api/creator/stores?creatorId=${user.id}`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (json?.success && Array.isArray(json.stores)) {
+          setExtraStores(json.stores);
+        }
+      })
+      .catch(() => {});
+  }, [user?.id, creatorSlug]);
+
+  const currentSlug = activeShopSlug || creatorSlug;
+  const publicStoreUrl = currentSlug ? `https://lokacustoms.shop/${currentSlug}` : '';
 
   const getStoreUrl = () => {
     return publicStoreUrl;
@@ -208,7 +226,7 @@ export default function Navigation() {
                             style={{ color: "var(--nav-text)" }}
                           >
                             <span>My Shop</span>
-                            <span className="text-[10px] bg-green-500/20 text-green-400 border border-green-500/30 px-1.5 py-0.5 rounded-full font-extrabold">2/2 ✓</span>
+
                           </Link>
                         ) : user?.creatorStatus === "pending" ? (
                           <Link
@@ -417,7 +435,7 @@ export default function Navigation() {
                                 <div className="p-2 rounded-lg bg-green-500/10 border border-green-500/30 text-green-200 space-y-1">
                                   <div className="font-bold text-green-300 flex justify-between items-center">
                                     <span>My Shop</span>
-                                    <span className="text-[10px] bg-green-400/20 text-green-300 px-1.5 py-0.5 rounded font-mono font-bold">2/2 ✓</span>
+
                                   </div>
                                   <div className="text-[11px] text-green-400 font-semibold">
                                     ✅ Approved & Active
@@ -429,9 +447,42 @@ export default function Navigation() {
                                   onClick={() => setIsProfileHovered(false)}
                                   className="w-full flex items-center justify-between px-3 py-2 bg-white/10 hover:bg-white/15 border border-white/15 rounded-lg text-white font-bold text-xs transition-colors"
                                 >
-                                  <span>Create Your Store</span>
+                                  <span>Create Another Store</span>
                                   <Plus className="w-3.5 h-3.5 text-primary" />
                                 </Link>
+
+                                {extraStores.length > 0 && (
+                                  <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1.5">
+                                    <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                      Switch Store
+                                    </div>
+                                    <div className="space-y-1 max-h-28 overflow-y-auto">
+                                      {[{ shop_slug: creatorSlug, shop_name: creatorSlug }, ...extraStores].map((st) => {
+                                        const isCurrent = currentSlug === st.shop_slug;
+                                        return (
+                                          <button
+                                            key={st.shop_slug}
+                                            type="button"
+                                            onClick={() => {
+                                              localStorage.setItem('active_shop_slug', st.shop_slug);
+                                              setActiveShopSlug(st.shop_slug);
+                                              setIsProfileHovered(false);
+                                              window.location.href = '/dashboard/myshop';
+                                            }}
+                                            className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+                                              isCurrent
+                                                ? 'bg-primary/20 text-primary border border-primary/40'
+                                                : 'text-gray-300 hover:bg-white/10'
+                                            }`}
+                                          >
+                                            <span className="truncate">@{st.shop_slug}</span>
+                                            {isCurrent && <span className="text-[10px]">Active</span>}
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                )}
 
                                 <Link
                                   href="/dashboard/myshop/catalog"

@@ -129,10 +129,42 @@ export default function Home() {
     });
   };
 
-  const handleClaimStore = (e?: React.FormEvent) => {
+  const handleClaimStore = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const clean = storeName.trim().toLowerCase();
     if (!clean || !availability.available || checking) return;
+
+    if (isAuthenticated && user?.id) {
+      try {
+        setChecking(true);
+        const res = await fetch("/api/creator/stores", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            creatorId: user.id,
+            shopSlug: clean,
+            shopName: clean,
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          setAvailability({
+            checked: true,
+            available: false,
+            error: json?.message || "Could not create store",
+            suggestions: [],
+          });
+          setChecking(false);
+          return;
+        }
+        localStorage.setItem("active_shop_slug", clean);
+        router.push("/dashboard/myshop");
+        return;
+      } catch {
+        setChecking(false);
+        return;
+      }
+    }
 
     router.push(`/auth/signup/creator?storeName=${encodeURIComponent(clean)}`);
   };
