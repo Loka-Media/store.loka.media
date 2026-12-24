@@ -355,68 +355,58 @@ export default function CreatorsPage() {
                   className="group"
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
-                  <div className="w-full aspect-[3/4.4] min-h-[250px] sm:min-h-[380px] rounded-2xl sm:rounded-[2rem] overflow-hidden relative border border-white/15 hover:border-orange-500/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(255,109,31,0.2)] flex flex-col bg-neutral-950">
-                    
-                    {/* Top Section: Photo Cover / Placeholder */}
-                    <div className="relative flex-1 w-full overflow-hidden">
-                      {creatorImage ? (
-                        <img
-                          src={creatorImage}
-                          alt={creator.name}
-                          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-                        />
-                      ) : (
-                        <div className="absolute inset-0 bg-gradient-to-br from-neutral-800 via-neutral-900 to-neutral-950 flex flex-col items-center justify-center transition-transform duration-700 group-hover:scale-110">
-                          {/* Decorative Grid vector */}
-                          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:14px_14px] opacity-35"></div>
-                          <User className="w-10 h-10 sm:w-16 sm:h-16 text-white/5 opacity-50 blur-[0.5px] transition-transform duration-500 group-hover:scale-110" />
-                        </div>
-                      )}
-                      
-                      {/* Subtler Gradient Vignette overlay on top section */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent z-10"></div>
+                  <div className="w-full aspect-[16/10] rounded-xl overflow-hidden relative border border-white/10 hover:border-primary/60 transition-all duration-300 hover:shadow-[0_12px_32px_rgba(229,193,88,0.18)] bg-neutral-950">
+                    {/* Full-bleed Photo Cover / Placeholder */}
+                    {creatorImage ? (
+                      <img
+                        src={creatorImage}
+                        alt={creator.name}
+                        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-gradient-to-br from-neutral-800 via-neutral-900 to-neutral-950 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+                        <User className="w-12 h-12 sm:w-16 sm:h-16 text-white/10" />
+                      </div>
+                    )}
+
+                    {/* Bottom Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent transition-opacity duration-300 group-hover:from-black/95 group-hover:via-black/60" />
+
+                    {/* Default State: Centered Maker Name at Bottom */}
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 text-center z-10 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-2">
+                      <span className="text-sm sm:text-base font-extrabold text-white uppercase tracking-wider drop-shadow-md truncate block">
+                        {creator.name}
+                      </span>
                     </div>
 
-                    {/* Frosted Glass Bottom Panel */}
-                    <div className="relative p-3 sm:p-6 bg-black/60 backdrop-blur-md border-t border-white/10 z-20 flex flex-col justify-end text-left min-h-[115px] sm:min-h-[160px] transition-all duration-500 group-hover:bg-black/75">
-                      
-                      {/* Name & Verified Check */}
-                      <div className="flex items-center gap-1 sm:gap-2 mb-0.5 sm:mb-1.5 min-w-0">
-                        <span className="text-sm sm:text-xl font-extrabold text-white tracking-tight drop-shadow-md group-hover:text-orange-400 transition-colors duration-300 truncate">
+                    {/* Hover State: Full Details + Stats + SHOP -> */}
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-20 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 flex flex-col justify-end text-left">
+                      <div className="flex items-center gap-1.5 mb-0.5 min-w-0">
+                        <span className="text-sm sm:text-base font-extrabold text-white uppercase tracking-wide truncate">
                           {creator.name}
                         </span>
-                        
-                        {/* Verified badge check */}
-                        <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-400 fill-current flex-shrink-0 drop-shadow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <svg className="w-3.5 h-3.5 text-sky-400 fill-current flex-shrink-0" viewBox="0 0 24 24">
                           <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                         </svg>
                       </div>
-
-                      {/* Tagline / Username info */}
-                      <p className="text-[10px] sm:text-xs text-white/70 font-semibold mb-2 sm:mb-4 drop-shadow truncate">
+                      <p className="text-[10px] sm:text-xs text-white/75 font-medium mb-2.5 truncate">
                         @{creator.username} • Exclusive
                       </p>
-
-                      {/* Bottom row bar: mock stats and pill button */}
-                      <div className="flex items-center justify-between pt-2 sm:pt-4 border-t border-white/10 w-full mt-1 sm:mt-2 z-10 relative">
-                        {/* Followers and products counter */}
-                        <div className="flex items-center gap-2 sm:gap-3.5 text-[10px] sm:text-xs text-white/95 font-extrabold drop-shadow">
+                      <div className="flex items-center justify-between pt-2 border-t border-white/15 w-full">
+                        <div className="flex items-center gap-3 text-[11px] sm:text-xs text-white font-bold">
                           <span className="flex items-center gap-1" title={`${followersDisplay} followers`}>
-                            <User className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/60" />
+                            <User className="w-3.5 h-3.5 text-white/60" />
                             {followersDisplay}
                           </span>
                           <span className="flex items-center gap-1">
-                            <Package className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-orange-500" />
+                            <Package className="w-3.5 h-3.5 text-primary" />
                             {creator.product_count}
                           </span>
                         </div>
-
-                        {/* View Shop Action Button */}
-                        <div className="px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-white text-black font-black text-[9px] sm:text-[11px] uppercase tracking-wider group-hover:bg-primary group-hover:text-black transition-all duration-300 shadow-md shrink-0">
+                        <div className="px-3 py-1 rounded-full bg-white text-black font-black text-[10px] sm:text-[11px] uppercase tracking-wider group-hover:bg-primary transition-colors shadow-md shrink-0">
                           Shop →
                         </div>
                       </div>
-
                     </div>
                   </div>
                 </Link>
