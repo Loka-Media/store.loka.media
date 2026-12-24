@@ -273,11 +273,11 @@ export default function CreatorsPage() {
           
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-[10px] sm:text-xs text-primary font-semibold mb-6 tracking-widest uppercase shadow-lg">
             <span className="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-            Loka Makers Directory
+            Loka Trendsetters Directory
           </div>
 
           <GradientTitle
-            text="Makers"
+            text="Trendsetters"
             size="lg"
             className="mb-6 text-4xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase"
           />
@@ -294,7 +294,7 @@ export default function CreatorsPage() {
             </svg>
             <input
               type="text"
-              placeholder="Search makers by name or handle..."
+              placeholder="Search trendsetters by name or handle..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-3 pr-2 py-4 focus:ring-0 focus:outline-none bg-transparent text-white placeholder-gray-500 text-base"
@@ -305,14 +305,14 @@ export default function CreatorsPage() {
         {/* Dynamic Grid Results */}
         {loading ? (
           <div className="flex justify-center mt-20">
-            <CreativeLoader variant="product" message="Loading makers..." />
+            <CreativeLoader variant="product" message="Loading trendsetters..." />
           </div>
         ) : filteredCreators.length === 0 ? (
           <div className="text-center mt-20 p-12 sm:p-16 rounded-[2.5rem] bg-neutral-950/40 border border-white/5 backdrop-blur-xl max-w-2xl mx-auto relative overflow-hidden">
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] opacity-20"></div>
             <User className="w-16 h-16 mx-auto text-gray-600 mb-6 relative z-10" />
             <h3 className="text-2xl font-bold text-white mb-3 relative z-10">
-              {searchQuery ? "No makers match your search" : "No makers found"}
+              {searchQuery ? "No trendsetters match your search" : "No trendsetters found"}
             </h3>
             <p className="text-gray-400 relative z-10 font-medium">
               {searchQuery ? "Try searching with a different name or username." : "Be the first to join and start selling!"}

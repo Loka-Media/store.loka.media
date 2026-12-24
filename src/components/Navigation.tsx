@@ -190,11 +190,11 @@ export default function Navigation() {
                     Discover
                   </Link>
                   <Link
-                    href="/creators"
+                    href="/trendsetters"
                     className="text-white px-0 py-2 text-sm font-medium hover:opacity-80 transition-opacity"
                     style={{ color: "var(--nav-text)" }}
                   >
-                    Makers
+                    Trendsetters
                   </Link>
                   */}
 
@@ -673,12 +673,12 @@ export default function Navigation() {
                 Discover
               </Link>
               <Link
-                href="/creators"
+                href="/trendsetters"
                 className="text-white font-medium block px-4 py-2 rounded-lg hover:opacity-80 transition-opacity"
                 style={{ color: "var(--nav-text)" }}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Makers
+                Trendsetters
               </Link>
               */}
 
