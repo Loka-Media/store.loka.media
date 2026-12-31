@@ -4179,10 +4179,33 @@ const UnifiedCanvasPDP: React.FC<UnifiedCanvasPDPProps> = ({
                           : "bg-[#141B26] border border-white/20 text-gray-300 hover:text-white hover:border-white/40"
                           }`}
                       >
-                        {preset}%
+                        {preset}%{preset === 30 ? " ★" : ""}
                       </button>
                     );
                   })}
+                </div>
+
+                {/* Suggested Retail Price Range (30% Recommended) */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3.5 py-2.5">
+                  <div>
+                    <span className="text-xs font-bold text-primary block">
+                      Suggested Retail Price (30% Recommended)
+                    </span>
+                    <span className="text-xs sm:text-sm font-extrabold text-white">
+                      {hasPriceRange
+                        ? `${formatPrice(platformMinSellingPrice * 1.3)} – ${formatPrice(platformMaxSellingPrice * 1.3)}`
+                        : formatPrice(platformMinSellingPrice * 1.3)}
+                    </span>
+                  </div>
+                  {creatorMarkup !== 30 && (
+                    <button
+                      type="button"
+                      onClick={() => handleCreatorPresetClick(30)}
+                      className="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-black font-bold text-xs transition-colors cursor-pointer"
+                    >
+                      Apply 30%
+                    </button>
+                  )}
                 </div>
 
                 {/* 3 Summary Cards */}
@@ -4481,7 +4504,7 @@ const UnifiedCanvasPDP: React.FC<UnifiedCanvasPDPProps> = ({
                       Ready to Go Live?
                     </h4>
                     <p className="text-xs text-gray-400 mt-1">
-                      Publish your product directly to the Loka Creator Marketplace.
+                      Publish your product directly to My Shop.
                     </p>
                   </div>
                   <div className="text-right">
@@ -4503,7 +4526,7 @@ const UnifiedCanvasPDP: React.FC<UnifiedCanvasPDPProps> = ({
                   {isPublishing ? (
                     <div className="flex items-center justify-center gap-2 relative z-10">
                       <Loader2 className="w-5 h-5 animate-spin text-white" />
-                      <span>{isEditing ? "Saving Changes..." : "Publishing to Marketplace..."}</span>
+                      <span>{isEditing ? "Saving Changes..." : "Publishing to My Shop..."}</span>
                     </div>
                   ) : isUploadingCustomImage ? (
                     <div className="flex items-center justify-center gap-2 relative z-10">
@@ -4513,7 +4536,7 @@ const UnifiedCanvasPDP: React.FC<UnifiedCanvasPDPProps> = ({
                   ) : (
                     <div className="flex items-center justify-center gap-3 relative z-10">
                       <span className="tracking-wide drop-shadow-md">
-                        {isEditing ? "Save & Update Product" : "Publish Live to Marketplace"}
+                        {isEditing ? "Save & Update Product" : "Publish to My Shop"}
                       </span>
                     </div>
                   )}

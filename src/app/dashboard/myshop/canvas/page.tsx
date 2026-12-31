@@ -1315,7 +1315,7 @@ function CanvasContent() {
         thumbnailUrl: mainCoverUrl
       };
 
-      toast.loading("Uploading product images to marketplace...", {
+      toast.loading("Uploading product images to my shop...", {
         id: "publishing-progress",
       });
 
@@ -1341,7 +1341,7 @@ function CanvasContent() {
         console.log('📊 Sample availability:', availabilityData[0]);
       }
 
-      toast.loading("Publishing to marketplace... Please do not refresh or navigate away!", {
+      toast.loading("Publishing to my shop... Please do not refresh or navigate away!", {
         id: "publishing-progress",
       });
 
@@ -1420,7 +1420,7 @@ function CanvasContent() {
           }
         }
 
-        toast.success(`"${formDataToUse.name}" is now live in the marketplace!`, {
+        toast.success(`"${formDataToUse.name}" is now live in my shop!`, {
           duration: 4000,
         });
 
@@ -1440,7 +1440,7 @@ function CanvasContent() {
     } catch (error) {
       console.error("Marketplace error:", error);
       toast.dismiss("publishing-progress");
-      toast.error("Failed to publish to marketplace. Please try again.", { duration: 6000 });
+      toast.error("Failed to publish to my shop. Please try again.", { duration: 6000 });
     } finally {
       setCreating(false);
     }

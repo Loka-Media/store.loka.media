@@ -75,7 +75,7 @@ export function EnhancedAnalyticsSection({ selectedCreatorId, stats }: Analytics
     <div className="mb-12">
       <div className="mb-8">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-          Shopfront Analytics
+          Shop Analytics
         </h2>
         <p className="text-sm sm:text-base text-gray-400 font-medium mt-2">
           Monitor your shop performance and visitor engagement
