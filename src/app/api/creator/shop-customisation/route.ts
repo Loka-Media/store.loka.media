@@ -15,6 +15,7 @@ async function ensureTable() {
     )
   `);
   await pool.query(`ALTER TABLE shop_customisations ADD COLUMN IF NOT EXISTS mobile_banner_url TEXT DEFAULT ''`);
+  await pool.query(`ALTER TABLE shop_customisations DROP CONSTRAINT IF EXISTS shop_customisations_pkey`);
   await pool.query(`CREATE UNIQUE INDEX IF NOT EXISTS shop_customisations_username_uidx ON shop_customisations (LOWER(username))`);
 }
 
